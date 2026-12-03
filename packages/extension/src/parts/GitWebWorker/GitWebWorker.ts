@@ -1,8 +1,7 @@
+import type { Rpc as WorkerRpc } from '@lvce-editor/rpc'
 import * as LaunchGitWebWorker from '../LaunchGitWebWorker/LaunchGitWebWorker.ts'
 
-type Rpc = {
-  invoke(method: string, ...params: readonly any[]): Promise<any>
-}
+type Rpc = Pick<WorkerRpc, 'invoke'>
 
 const state = {
   ipc: undefined,

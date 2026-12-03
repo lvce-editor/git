@@ -1,8 +1,7 @@
+import type { Rpc as WorkerRpc } from '@lvce-editor/rpc'
 import { createNodeRpc } from '@lvce-editor/api'
 
-type Rpc = {
-  invoke(method: string, ...params: readonly any[]): Promise<any>
-}
+type Rpc = Pick<WorkerRpc, 'invoke'>
 
 const state = {
   rpcPromise: undefined as Promise<Rpc> | undefined,
@@ -20,7 +19,6 @@ export const invoke = async (method, ...params) => {
     state.rpcPromise = createRpc()
   }
   const rpc = await state.rpcPromise
-  // @ts-ignore
   const result = await rpc.invoke(method, ...params)
   return result
 }

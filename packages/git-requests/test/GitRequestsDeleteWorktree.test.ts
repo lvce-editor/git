@@ -3,9 +3,10 @@ import type { GitExec } from '../src/parts/Types/Types.ts'
 import * as GitRequestsDeleteWorktree from '../src/parts/GitRequestsDeleteWorktree/GitRequestsDeleteWorktree.js'
 
 class ExecError extends Error {
-  constructor(stderr) {
+  readonly stderr: string
+
+  constructor(stderr: string) {
     super('')
-    // @ts-ignore
     this.stderr = stderr
   }
 }

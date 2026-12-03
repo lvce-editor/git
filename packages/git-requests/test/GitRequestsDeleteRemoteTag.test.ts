@@ -2,9 +2,10 @@ import { jest } from '@jest/globals'
 import * as GitRequestsDeleteRemoteTag from '../src/parts/GitRequestsDeleteRemoteTag/GitRequestsDeleteRemoteTag.js'
 
 class ExecError extends Error {
-  constructor(stderr) {
+  readonly stderr: string
+
+  constructor(stderr: string) {
     super('')
-    // @ts-ignore
     this.stderr = stderr
   }
 }

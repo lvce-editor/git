@@ -1,6 +1,6 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
-export const name = 'git.push'
+export const name = 'git-api-push'
 
 // export const skip = 1
 

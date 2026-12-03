@@ -38,7 +38,12 @@ export const getGutterDecorations = (oldText: string, newText: string): readonly
   const oldLines = splitLines(oldText)
   const newLines = splitLines(newText)
   const { newMap } = getAlignmentMaps(oldLines, newLines)
-  const matches = newMap.flatMap((oldIndex, newIndex) => (typeof oldIndex === 'number' ? [{ newIndex, oldIndex }] : []))
+  const matches: { newIndex: number; oldIndex: number }[] = []
+  for (const [newIndex, oldIndex] of newMap.entries()) {
+    if (typeof oldIndex === 'number') {
+      matches.push({ newIndex, oldIndex })
+    }
+  }
   const decorations: GutterDecoration[] = []
   let oldStart = 0
   let newStart = 0
@@ -52,7 +57,7 @@ export const getGutterDecorations = (oldText: string, newText: string): readonly
     for (let index = modifiedCount; index < newCount; index++) {
       decorations.push({ rowIndex: newStart + index, type: 'added' })
     }
-    if (oldCount > 0 && newCount === 0) {
+    if (newCount === 0 && oldCount > 0) {
       const rowIndex = Math.max(0, Math.min(newStart, newLines.length - 1))
       decorations.push({ rowIndex, type: 'deleted' })
     }

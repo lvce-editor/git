@@ -1,6 +1,6 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
-export const name = 'git.merge-already-up-to-date'
+export const name = 'git-api-merge-already-up-to-date'
 
 export const test: Test = async ({ FileSystem, Git, Settings, Workspace }) => {
   await Settings.update({ 'git.branchProtection': false })

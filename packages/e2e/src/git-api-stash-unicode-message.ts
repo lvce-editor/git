@@ -1,6 +1,6 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
-export const name = 'git.stash-unicode-message'
+export const name = 'git-api-stash-unicode-message'
 
 export const test: Test = async ({ Command, FileSystem, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir({ scheme: 'file' })

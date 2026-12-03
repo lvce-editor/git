@@ -1,6 +1,6 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
-export const name = 'git.discard-cancel'
+export const name = 'git-api-discard-cancel'
 
 export const test: Test = async ({ Command, Dialog, FileSystem, Settings, Workspace }) => {
   // arrange

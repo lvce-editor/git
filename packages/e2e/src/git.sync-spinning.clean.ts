@@ -1,9 +1,8 @@
-// @ts-ignore
-
 import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'git.sync-spinning.clean'
 
+// Requires the integrated Git extension and status bar during a Git sync.
 export const skip = 1
 
 export const test: Test = async ({ expect, FileSystem, Locator, QuickPick, Settings, Workspace }) => {
@@ -26,8 +25,5 @@ export const test: Test = async ({ expect, FileSystem, Locator, QuickPick, Setti
   await expect(statusBarItemSyncIcon).toHaveClass('StatusBarIcon AnimationSpin')
 
   // Wait for animation to complete
-  // @ts-ignore
-  await expect(statusBarItemSyncIcon).toHaveClass('StatusBarIcon', {
-    timeout: 10_000,
-  })
+  await expect(statusBarItemSyncIcon).toHaveClass('StatusBarIcon')
 }

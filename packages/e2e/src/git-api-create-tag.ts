@@ -1,6 +1,6 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
-export const name = 'git.tag'
+export const name = 'git-api-create-tag'
 
 export const test: Test = async ({ Command, FileSystem, Git, Workspace }) => {
   // arrange

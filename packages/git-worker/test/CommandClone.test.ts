@@ -21,7 +21,7 @@ beforeEach(() => {
 })
 
 test('clones into the configured location and opens the repository', async () => {
-  mockInvoke.mockImplementation(async (method: string): Promise<any> => {
+  mockInvoke.mockImplementation(async (method: string): Promise<unknown> => {
     switch (method) {
       case 'Config.getDefaultCloneLocation':
         return '/projects'
@@ -47,7 +47,7 @@ test('clones into the configured location and opens the repository', async () =>
 })
 
 test('uses the user data Documents directory by default', async () => {
-  mockInvoke.mockImplementation(async (method: string): Promise<any> => {
+  mockInvoke.mockImplementation(async (method: string): Promise<unknown> => {
     switch (method) {
       case 'Config.getDefaultCloneLocation':
         return undefined

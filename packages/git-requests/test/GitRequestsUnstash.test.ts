@@ -2,9 +2,10 @@ import { jest } from '@jest/globals'
 import * as GitRequestsUnstash from '../src/parts/GitRequestsUnstash/GitRequestsUnstash.js'
 
 class ExecError extends Error {
+  readonly stderr: string
+
   constructor(stderr: string) {
     super('')
-    // @ts-ignore
     this.stderr = stderr
   }
 }

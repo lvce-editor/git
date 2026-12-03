@@ -1,6 +1,6 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
-export const name = 'git.merge-non-fast-forward'
+export const name = 'git-api-merge-non-fast-forward'
 
 export const test: Test = async ({ Command, FileSystem, Git, Settings, Workspace }) => {
   await Settings.update({ 'git.branchProtection': false })

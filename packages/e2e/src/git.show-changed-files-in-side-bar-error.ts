@@ -1,6 +1,6 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
-// @ts-ignore
 
+// Requires the integrated Source Control view and its Git extension failure fixture.
 export const skip = true
 
 export const name = 'git.show-changed-files-in-side-bar-error'

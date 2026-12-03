@@ -2,6 +2,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'git.status-bar-branch-updates-on-checkout'
 
+// Requires the integrated Git extension and its workspace-driven status bar entries.
 export const skip = 1
 
 export const test: Test = async ({ Command, expect, FileSystem, Git, Locator, SideBar, Workspace }) => {

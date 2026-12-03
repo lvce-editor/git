@@ -1,6 +1,6 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
-export const name = 'git.branch'
+export const name = 'git-api-branch'
 
 export const test: Test = async ({ Command, FileSystem, Git, Workspace }) => {
   // arrange

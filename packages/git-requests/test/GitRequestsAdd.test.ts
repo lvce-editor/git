@@ -1,15 +1,15 @@
 import * as GitRequestsAdd from '../src/parts/GitRequestsAdd/GitRequestsAdd.js'
 
 class ExecError extends Error {
-  constructor(stderr) {
+  readonly stderr: string
+
+  constructor(stderr: string) {
     super('')
-    // @ts-ignore
     this.stderr = stderr
   }
 }
 
 test('add - error - not a git repository', async (): Promise<void> => {
-  // @ts-ignore
   const exec = (): never => {
     throw new ExecError('fatal: not a git repository')
   }
@@ -24,7 +24,6 @@ test('add - error - not a git repository', async (): Promise<void> => {
 })
 
 test('add - error - unknown git error', async (): Promise<void> => {
-  // @ts-ignore
   const exec = (): never => {
     throw new ExecError('oops')
   }

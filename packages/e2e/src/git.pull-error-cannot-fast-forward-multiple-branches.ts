@@ -1,5 +1,6 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
+// Requires the integrated Git extension and the command failure fixture for this dialog.
 export const skip = true
 
 export const name = 'git.pull-error-cannot-fast-forward-multiple-branches'

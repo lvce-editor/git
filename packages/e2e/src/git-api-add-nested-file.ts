@@ -1,6 +1,6 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
-export const name = 'git.add-nested-file'
+export const name = 'git-api-add-nested-file'
 
 export const test: Test = async ({ FileSystem, Git, Workspace }) => {
   // arrange

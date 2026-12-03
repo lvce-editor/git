@@ -1,6 +1,6 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
-export const name = 'git.discard-staged-modification'
+export const name = 'git-api-discard-staged-modification'
 
 export const test: Test = async ({ Command, FileSystem, Git, Settings, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir({ scheme: 'file' })

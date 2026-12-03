@@ -17,7 +17,7 @@ export const test: Test = async ({ Command, expect, FileSystem, Locator, QuickPi
   await QuickPick.open()
   await QuickPick.setValue('>Git Checkout')
   await QuickPick.selectItem('Git Checkout', { waitUntil: 'none' })
-  const remoteBranchItem = Locator('#QuickPick').locator('text=origin/remote-only')
+  const remoteBranchItem = Locator('#QuickPick .QuickPickItem', { hasText: 'origin/remote-only' })
   await expect(remoteBranchItem).toBeVisible()
   await QuickPick.selectItem('origin/remote-only')
 

@@ -1,10 +1,9 @@
+import type { Rpc as WorkerRpc } from '@lvce-editor/rpc'
 import { createRpc } from '@lvce-editor/api'
 import { commandMap } from '../CommandMap/CommandMap.ts'
 import * as GitWebWorkerUrl from '../GitWebWorkerUrl/GitWebWorkerUrl.ts'
 
-type Rpc = {
-  invoke(method: string, ...params: readonly any[]): Promise<any>
-}
+type Rpc = Pick<WorkerRpc, 'invoke'>
 
 export const launchGitWebWorker = async (): Promise<Rpc> => {
   const workerUrl = GitWebWorkerUrl.getGitWebWorkerUrl()

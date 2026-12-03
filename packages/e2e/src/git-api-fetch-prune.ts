@@ -1,6 +1,6 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
-export const name = 'git.fetchPrune'
+export const name = 'git-api-fetch-prune'
 
 const refExists = async (
   FileSystem: {
@@ -8,8 +8,8 @@ const refExists = async (
     readFile(path: string): Promise<string>
   },
   gitDir: string,
-  refName: string,
 ): Promise<boolean> => {
+  const refName = 'refs/remotes/origin/feature'
   const segments = refName.split('/')
   const fileName = segments.at(-1)
   const parentDir = `${gitDir}/${segments.slice(0, -1).join('/')}`
@@ -42,7 +42,7 @@ export const test: Test = async ({ Command, FileSystem, Git, Workspace }) => {
   await Command.execute('ExtensionHost.executeCommand', 'git.loadFixture', fixtureUrl)
   await Workspace.setUri(workspaceDir)
 
-  const hadFeatureRefBeforeFetch = await refExists(FileSystem, workspaceGitDir, 'refs/remotes/origin/feature')
+  const hadFeatureRefBeforeFetch = await refExists(FileSystem, workspaceGitDir)
   if (!hadFeatureRefBeforeFetch) {
     throw new Error('expected refs/remotes/origin/feature to exist before fetch prune')
   }
@@ -51,7 +51,7 @@ export const test: Test = async ({ Command, FileSystem, Git, Workspace }) => {
   await Git.fetchPrune()
 
   // assert
-  const hasFeatureRefAfterFetch = await refExists(FileSystem, workspaceGitDir, 'refs/remotes/origin/feature')
+  const hasFeatureRefAfterFetch = await refExists(FileSystem, workspaceGitDir)
   if (hasFeatureRefAfterFetch) {
     throw new Error('expected refs/remotes/origin/feature to be removed after fetch prune')
   }

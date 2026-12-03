@@ -2,6 +2,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'git.push-error-timeout'
 
+// Requires the integrated Git extension and the command failure fixture for this dialog.
 export const skip = true
 
 export const test: Test = async ({ expect, FileSystem, Locator, QuickPick, Settings, Workspace }) => {

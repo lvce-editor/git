@@ -2,65 +2,20 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'git.sync-spinning'
 
+// Requires the integrated Git extension and status bar during a Git sync.
 export const skip = true
 
-export const test: Test = async ({ expect, FileSystem, Locator, QuickPick, Settings, Workspace }) => {
-  // @ts-ignore
-  const tmpDir = await getTmpDir()
-  // @ts-ignore
-  await writeFile(`${tmpDir}/test.txt`, 'div')
-  // @ts-ignore
-  const gitPath = await createFakeGitBinary(`
-const main = async () => {
-  const argv = process.argv.slice(2)
-  switch(argv[0]){
-    case 'pull':
-      await new Promise((resolve) => setTimeout(resolve, 500))
-      process.exit(0)
-      break
-    case 'push':
-      await new Promise((resolve) => setTimeout(resolve, 500))
-      process.exit(0)
-      break
-    default:
-      console.error(\`unexpected git command \${argv[0]}\`)
-      process.exit(1)
-  }
-}
-
-main()
-`)
-  // @ts-ignore
-  const configDir = await writeSettings({
-    'git.path': gitPath,
-  })
-  // @ts-ignore
-  const page = await runWithExtension({
-    env: {
-      XDG_CONFIG_HOME: configDir,
-    },
-    folder: tmpDir,
-    name: 'builtin.git',
-  })
-  const testTxt = page.locator('text=test.txt')
-  await testTxt.press('Enter')
-  const tokenText = page.locator('.Token.Text')
-  await tokenText.press('Enter')
+export const test: Test = async ({ expect, FileSystem, Locator, Main, QuickPick, Settings, Workspace }) => {
+  const tmpDir = await FileSystem.getTmpDir({ scheme: 'file' })
+  await Workspace.setUri(tmpDir)
+  const file = `${tmpDir}/test.txt`
+  await FileSystem.writeFile(file, 'div')
+  const gitPath = await FileSystem.createExecutableFrom('fixtures/git.sync-spinning/git.js')
+  await Settings.update({ 'git.path': gitPath })
+  await Main.openUri(file)
   await QuickPick.executeCommand('Git: Sync')
-  const statusBarItemSync = page.locator('.StatusBarItem[data-name="sync head"]')
-  const statusBarItemSyncIcon = statusBarItemSync.locator('.StatusBarIcon')
+  const statusBarItemSyncIcon = Locator('.StatusBarItem[data-name="sync head"] .StatusBarIcon')
   await expect(statusBarItemSyncIcon).toBeVisible()
   await expect(statusBarItemSyncIcon).toHaveClass('StatusBarIcon AnimationSpin')
-
-  // wait for some time, not sure how long, then spin animation should be over
-  // @ts-ignore
-  await expect(statusBarItemSyncIcon).toHaveClass('StatusBarIcon', {
-    timeout: 10_000,
-  })
-
-  // await expect(statusBarItemSyncIcon).toBeVisible()
-  // await expect(statusBarItemSyncIcon).toHaveClass('Icon')
-  // if (process.send) {
-  //   process.send('succeeded')
-  // }
+  await expect(statusBarItemSyncIcon).toHaveClass('StatusBarIcon')
 }

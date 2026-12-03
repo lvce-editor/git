@@ -1,6 +1,6 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
-export const name = 'git.commitStaged'
+export const name = 'git-api-commit-staged'
 
 // export const skip = 1
 

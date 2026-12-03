@@ -13,7 +13,7 @@ const getScheme = (uri) => {
 
 export const getInvoke = (uri) => {
   const scheme = getScheme(uri)
-  if (!scheme || scheme.startsWith('file://') || scheme === 'remote-ssh://') {
+  if (!scheme || scheme === 'remote-ssh://' || scheme.startsWith('file://')) {
     return Rpc.invoke
   }
   return invoke

@@ -32,24 +32,30 @@ const makeDiffMap = (oldLines: readonly string[], newLines: readonly string[]) =
 const getLocalMatches = (newMap: AlignmentEntry[], oldMap: AlignmentEntry[]): Array<{ newIndex: number; oldIndex: number }> => {
   for (let index = 0; index < newMap.length; index++) {
     const entry = newMap[index]
-    if (!isMatched(entry) && entry.nc === 1 && entry.oc === 1) {
-      newMap[index] = entry.oldLineNumber
-      oldMap[entry.oldLineNumber] = index
+    if (!(!isMatched(entry) && entry.nc === 1 && entry.oc === 1)) {
+      continue
     }
+
+    newMap[index] = entry.oldLineNumber
+    oldMap[entry.oldLineNumber] = index
   }
   for (let index = 0; index < newMap.length - 1; index++) {
     const oldIndex = newMap[index]
-    if (isMatched(oldIndex) && newMap[index + 1] === oldMap[oldIndex + 1]) {
-      oldMap[oldIndex + 1] = index + 1
-      newMap[index + 1] = oldIndex + 1
+    if (!(isMatched(oldIndex) && newMap[index + 1] === oldMap[oldIndex + 1])) {
+      continue
     }
+
+    oldMap[oldIndex + 1] = index + 1
+    newMap[index + 1] = oldIndex + 1
   }
   for (let index = newMap.length - 1; index > 0; index--) {
     const oldIndex = newMap[index]
-    if (isMatched(oldIndex) && newMap[index - 1] === oldMap[oldIndex - 1]) {
-      newMap[index - 1] = oldIndex - 1
-      oldMap[oldIndex - 1] = index - 1
+    if (!(isMatched(oldIndex) && newMap[index - 1] === oldMap[oldIndex - 1])) {
+      continue
     }
+
+    newMap[index - 1] = oldIndex - 1
+    oldMap[oldIndex - 1] = index - 1
   }
   const matches: Array<{ newIndex: number; oldIndex: number }> = []
   for (let newIndex = 0; newIndex < newMap.length; newIndex++) {

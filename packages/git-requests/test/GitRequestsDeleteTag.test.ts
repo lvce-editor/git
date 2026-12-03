@@ -1,9 +1,10 @@
 import * as GitRequestsDeleteTag from '../src/parts/GitRequestsDeleteTag/GitRequestsDeleteTag.js'
 
 class ExecError extends Error {
-  constructor(stderr) {
+  readonly stderr: string
+
+  constructor(stderr: string) {
     super('')
-    // @ts-ignore
     this.stderr = stderr
   }
 }

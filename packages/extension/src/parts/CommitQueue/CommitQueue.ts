@@ -1,6 +1,5 @@
-type Task = () => Promise<void>
-
 export const create = () => {
+  type Task = () => Promise<void>
   let pending = Promise.resolve()
 
   const run = async (task: Task): Promise<void> => {

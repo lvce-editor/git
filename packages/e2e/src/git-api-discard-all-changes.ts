@@ -1,7 +1,8 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
-export const name = 'git.discard-all-changes'
+export const name = 'git-api-discard-all-changes'
 
+// Requires the integrated Git extension and a local repository fixture for this command.
 export const skip = 1
 
 export const test: Test = async ({ Command, FileSystem, Git, Workspace }) => {
@@ -15,8 +16,7 @@ export const test: Test = async ({ Command, FileSystem, Git, Workspace }) => {
   await Workspace.setUri(workspaceDir)
 
   // act
-  if ('discardAllChanges' in Git) {
-    // @ts-ignore
+  if ('discardAllChanges' in Git && typeof Git.discardAllChanges === 'function') {
     await Git.discardAllChanges()
   } else {
     await Command.execute('ExtensionHost.executeCommand', 'git.cleanAll')

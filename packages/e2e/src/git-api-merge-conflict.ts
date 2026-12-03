@@ -2,7 +2,7 @@
 /* eslint-disable sonarjs/no-nested-template-literals */
 import type { Test } from '@lvce-editor/test-with-playwright'
 
-export const name = 'git.merge-conflict'
+export const name = 'git-api-merge-conflict'
 
 export const test: Test = async ({ expect, FileSystem, Git, Locator, Settings, SideBar, Workspace }) => {
   await Settings.update({ 'git.branchProtection': false })

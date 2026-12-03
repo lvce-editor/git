@@ -28,7 +28,7 @@ beforeEach(() => {
     }
     if (method === 'Exec.exec') {
       const args = params[1]
-      const stdout = args[0] === '--version' ? 'git version 2.39.2' : ''
+      const stdout = Array.isArray(args) && args[0] === '--version' ? 'git version 2.39.2' : ''
       return { exitCode: 0, stderr: '', stdout }
     }
     throw new Error(`Unexpected RPC: ${method}`)

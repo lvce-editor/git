@@ -1,6 +1,6 @@
 /**
- * @jest-environment lvce-editor
- */
+@jest-environment lvce-editor
+*/
 import { expect, jest, test } from '@jest/globals'
 import * as ExtensionHostCommandGitPull from '../src/parts/ExtensionHostCommand/ExtensionHostCommandGitPull.js'
 import * as GitWorker from '../src/parts/GitWorker/GitWorker.js'

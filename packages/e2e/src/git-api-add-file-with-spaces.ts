@@ -1,6 +1,6 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
-export const name = 'git.add-file-with-spaces'
+export const name = 'git-api-add-file-with-spaces'
 
 export const test: Test = async ({ FileSystem, Git, Workspace }) => {
   // arrange

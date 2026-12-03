@@ -42,7 +42,7 @@ export const test: Test = async ({ Command, expect, FileSystem, Git, Locator, Qu
   await QuickPick.open()
   await QuickPick.setValue('>Git: Merge')
   await QuickPick.selectItem('Git: Merge', { waitUntil: 'none' })
-  const branchItem = Locator('#QuickPick').locator('text=feature')
+  const branchItem = Locator('#QuickPick .QuickPickItem', { hasText: 'feature' })
   await expect(branchItem).toBeVisible()
   await QuickPick.selectItem('feature')
 

@@ -1,6 +1,6 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
-export const name = 'git.merge'
+export const name = 'git-api-merge'
 
 export const test: Test = async ({ Command, FileSystem, Git, Workspace }) => {
   // arrange

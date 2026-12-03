@@ -1,9 +1,10 @@
 import * as GitRequestsAddRemote from '../src/parts/GitRequestsAddRemote/GitRequestsAddRemote.js'
 
 class ExecError extends Error {
-  constructor(stderr) {
+  readonly stderr: string
+
+  constructor(stderr: string) {
     super('')
-    // @ts-ignore
     this.stderr = stderr
   }
 }

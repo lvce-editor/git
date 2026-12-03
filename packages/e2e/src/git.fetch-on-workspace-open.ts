@@ -11,7 +11,7 @@ const readGitRef = async (FileSystem: { readFile(path: string): Promise<string> 
     if (!line) {
       throw new Error(`File not found: ${gitDir}/${refName}`)
     }
-    const [hash] = line.split(' ')
+    const [hash] = line.split(' ', 1)
     return `${hash}\n`
   }
 }

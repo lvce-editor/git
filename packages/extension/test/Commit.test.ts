@@ -1,10 +1,10 @@
 import { beforeEach, expect, jest, test } from '@jest/globals'
 import { runCommit, type CommitOptions } from '../src/parts/RunCommit/RunCommit.ts'
 
-const executeCommand = jest.fn<(...args: any[]) => Promise<unknown>>()
+const executeCommand = jest.fn<(...args: unknown[]) => Promise<unknown>>()
 const getPreference = jest.fn<(key: string) => Promise<unknown>>()
-const showQuickInput = jest.fn<(...args: any[]) => Promise<string | undefined>>()
-const invoke = jest.fn<(...args: any[]) => Promise<any>>()
+const showQuickInput = jest.fn<(...args: unknown[]) => Promise<string | undefined>>()
+const invoke = jest.fn<(...args: unknown[]) => Promise<unknown>>()
 const refresh = jest.fn<() => Promise<void>>()
 const setSpinning = jest.fn<(value: boolean) => Promise<void>>()
 const refreshCheckout = jest.fn<() => Promise<void>>()

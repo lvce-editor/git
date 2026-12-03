@@ -48,10 +48,8 @@ export const discard = async ({
     const { toDelete, toRestore } = partitionFiles([file], untracked)
 
     // TODO could parallelize this
-    if (toDelete.length > 0) {
-      for (const item of toDelete) {
-        await remove(`${cwd}/${item}`)
-      }
+    for (const item of toDelete) {
+      await remove(`${cwd}/${item}`)
     }
 
     for (const item of toRestore) {
@@ -62,7 +60,7 @@ export const discard = async ({
         name: 'discard',
       })
     }
-    if (toRestore.length > 0 && refresh) {
+    if (refresh && toRestore.length > 0) {
       await refresh()
     }
   } catch (error) {

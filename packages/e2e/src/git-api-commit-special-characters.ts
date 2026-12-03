@@ -1,13 +1,12 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
-export const name = 'git.commit-special-characters'
-
-type GitCommit = {
-  readonly hash: string
-  readonly message: string
-}
+export const name = 'git-api-commit-special-characters'
 
 export const test: Test = async ({ Command, FileSystem, Git, Settings, Workspace }) => {
+  type GitCommit = {
+    readonly hash: string
+    readonly message: string
+  }
   await Settings.update({ 'git.branchProtection': false })
   // arrange
   const tmpDir = await FileSystem.getTmpDir({ scheme: 'file' })

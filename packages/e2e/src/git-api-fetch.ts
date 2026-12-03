@@ -1,7 +1,8 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
-export const name = 'git.fetch'
+export const name = 'git-api-fetch'
 
+// Requires the integrated Git extension and a local repository fixture for this command.
 export const skip = 1
 
 const readGitRef = async (
@@ -19,7 +20,7 @@ const readGitRef = async (
     if (!line) {
       throw new Error(`File not found: ${gitDir}/${refName}`)
     }
-    const [hash] = line.split(' ')
+    const [hash] = line.split(' ', 1)
     return `${hash}\n`
   }
 }

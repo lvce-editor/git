@@ -1,10 +1,11 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
+// Requires the integrated Git extension and the command failure fixture for this dialog.
 export const skip = true
 
 export const name = 'git.pull-error-unstaged-changes'
 
-const exec = (command: string, args: readonly string[], options: any): { exitCode: number; stderr: string; stdout: string } => {
+const exec = (command: string, args: readonly string[]): { exitCode: number; stderr: string; stdout: string } => {
   if (command === 'git') {
     if (args[0] === '--version') {
       return {

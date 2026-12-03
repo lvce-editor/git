@@ -1,14 +1,15 @@
 import * as GetFirstLine from '../GetFirstLine/GetFirstLine.ts'
 
 export class ExecError extends Error {
-  constructor(stdout, stderr, exitCode) {
+  readonly stdout: string
+  readonly stderr: string
+  readonly exitCode: number
+
+  constructor(stdout: string, stderr: string, exitCode: number) {
     const firstLine = GetFirstLine.getFirstLine(stderr)
     super(firstLine)
-    // @ts-ignore
     this.stdout = stdout
-    // @ts-ignore
     this.stderr = stderr
-    // @ts-ignore
     this.exitCode = exitCode
     this.name = 'ExecError'
   }

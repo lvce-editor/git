@@ -1,10 +1,9 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
-export const name = 'git.commit'
+export const name = 'git-api-commit'
 
 // export const skip = true
 
-// @ts-ignore
 export const test: Test = async ({ Command, expect, FileSystem, Git, KeyBoard, Locator, Settings, SideBar, SourceControl, Workspace }) => {
   await Settings.update({ 'git.branchProtection': false })
   // arrange
@@ -20,10 +19,8 @@ export const test: Test = async ({ Command, expect, FileSystem, Git, KeyBoard, L
   await Git.commit('First commit')
 
   // assert
-  // @ts-ignore
   // await Git.shouldHaveCommit('First commit')
 
-  // @ts-ignore
   await Git.shouldHaveInvocations([
     {
       command: ['git', 'init'],
