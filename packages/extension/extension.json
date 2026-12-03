@@ -344,6 +344,11 @@
   "sourceControl": {
     "scheme": ""
   },
+  "sourceControlEmptyAction": {
+    "command": "git.init",
+    "label": "Initialize Git Repository",
+    "schemes": ["file", "remote-ssh"]
+  },
   "sourceControlProviders": [
     {
       "id": "git"
