@@ -13,9 +13,10 @@ const yieldToEventLoop = (): Promise<void> =>
 
 export const name = 'git.accept-input-auto-stage-sync'
 
-const waitFor = async (condition: () => Promise<void>, maxAttempts = 500): Promise<void> => {
+const waitFor = async (condition: () => Promise<void>): Promise<void> => {
   let lastError: unknown
-  for (let attempt = 0; attempt < maxAttempts; attempt++) {
+  const deadline = performance.now() + 5000
+  while (performance.now() < deadline) {
     try {
       await condition()
       return
@@ -57,6 +58,7 @@ export const test: Test = async ({ Command, expect, FileSystem, Git, KeyBoard, L
   const syncStatusBarItem = Locator('.StatusBarItem[name="git.sync"]')
   await KeyBoard.press('Control+Enter')
 
+  // A fixed number of file reads can finish while the provider is still syncing.
   await waitFor(async () => {
     const [localRef, remoteRef] = await Promise.all([
       FileSystem.readFile(`${workspaceDir}/.git/refs/heads/main`),
@@ -65,7 +67,7 @@ export const test: Test = async ({ Command, expect, FileSystem, Git, KeyBoard, L
     if (localRef === previousRef || localRef !== remoteRef) {
       throw new Error(`expected main to be synchronized, got local ${localRef} and remote ${remoteRef}`)
     }
-  }, 3000)
+  })
   await expect(input).toHaveValue('')
   await FileSystem.shouldHaveFile(`${workspaceDir}/new-file.txt`, 'modified content')
   await FileSystem.shouldHaveFile(`${workspaceDir}/untracked.txt`, 'untracked content')
