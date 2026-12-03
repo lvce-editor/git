@@ -27,7 +27,7 @@ const waitFor = async (condition: () => Promise<void>): Promise<void> => {
   throw lastError
 }
 
-export const test: Test = async ({ Command, FileSystem, Git, QuickPick, SideBar, Workspace }) => {
+export const test: Test = async ({ Command, expect, FileSystem, Git, Locator, QuickPick, SideBar, Workspace }) => {
   // arrange
   const tmpDir = await FileSystem.getTmpDir({ scheme: 'file' })
   const workspaceDir = `${tmpDir}/workspace`
@@ -42,6 +42,8 @@ export const test: Test = async ({ Command, FileSystem, Git, QuickPick, SideBar,
   await QuickPick.open()
   await QuickPick.setValue('>Git: Merge')
   await QuickPick.selectItem('Git: Merge', { waitUntil: 'none' })
+  const branchPickerInput = Locator('#QuickPick input[name="QuickPickInput"]')
+  await expect(branchPickerInput).toHaveAttribute('placeholder', 'Select a branch or tag to checkout')
   await QuickPick.selectItem('feature')
 
   // assert
