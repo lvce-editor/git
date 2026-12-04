@@ -2,9 +2,10 @@ import type { GitExec, GitExecOptions, GitExecResult } from '../src/parts/Types/
 import * as GitRequestsFetch from '../src/parts/GitRequestsFetch/GitRequestsFetch.js'
 
 class ExecError extends Error {
-  constructor(stderr) {
+  readonly stderr: string
+
+  constructor(stderr: string) {
     super('')
-    // @ts-ignore
     this.stderr = stderr
   }
 }

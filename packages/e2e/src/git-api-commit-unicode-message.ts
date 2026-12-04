@@ -1,12 +1,11 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
-export const name = 'git.commit-unicode-message'
-
-type GitCommit = {
-  readonly message: string
-}
+export const name = 'git-api-commit-unicode-message'
 
 export const test: Test = async ({ Command, FileSystem, Git, Settings, Workspace }) => {
+  type GitCommit = {
+    readonly message: string
+  }
   await Settings.update({ 'git.branchProtection': false })
   const tmpDir = await FileSystem.getTmpDir({ scheme: 'file' })
   const message = '修复 café'

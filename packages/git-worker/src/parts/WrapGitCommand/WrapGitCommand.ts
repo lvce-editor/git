@@ -6,8 +6,8 @@ import * as RefreshAfterGitCommand from '../RefreshAfterGitCommand/RefreshAfterG
 import { toRemoteUri } from '../WorkspaceUris/WorkspaceUris.ts'
 
 export const wrapGitCommand =
-  <Args extends Readonly<Record<string, any>>, Result>(id: string, fn: (args: Args) => Promise<Result>) =>
-  async ({ cwd: _cwd, ...args }: Readonly<{ cwd?: string } & Record<string, any>>): Promise<any> => {
+  <Args extends object, Result>(id: string, fn: (args: Args) => Promise<Result>) =>
+  async ({ cwd: _cwd, ...args }: Readonly<{ cwd?: string } & Record<string, unknown>>): Promise<Result> => {
     const repository = await GitRepositories.getCurrent()
     const { gitPath, path } = repository
     const targetPath = typeof _cwd === 'string' && _cwd ? _cwd : path

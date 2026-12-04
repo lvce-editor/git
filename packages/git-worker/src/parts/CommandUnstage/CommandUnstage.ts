@@ -4,8 +4,8 @@ import * as GitRepositoriesRequests from '../GitRepositoriesRequests/GitReposito
 import * as GitRequests from '../GitRequests/GitRequests.ts'
 
 /**
- * @param {string} file
- */
+@param {string} file
+*/
 export const commandUnstage = async (file: string): Promise<void> => {
   const repository = await Repositories.getCurrent()
   await GitRepositoriesRequests.execute({

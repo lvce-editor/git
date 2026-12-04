@@ -1,7 +1,8 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
-export const name = 'git.show-branch-picker'
+export const name = 'git.quick-pick-select-branch'
 
+// The branch picker assertion requires the status bar click currently disabled in this fixture.
 export const skip = 1
 
 export const test: Test = async ({ Command, expect, FileSystem, Locator, SideBar, Workspace }) => {
@@ -19,8 +20,8 @@ export const test: Test = async ({ Command, expect, FileSystem, Locator, SideBar
   // await branchStatusBarItem.click()
 
   // assert
-  const mainBranchItem = Locator('text=main')
-  const featureBranchItem = Locator('text=feature')
+  const mainBranchItem = Locator('#QuickPick .QuickPickItem', { hasText: 'main' })
+  const featureBranchItem = Locator('#QuickPick .QuickPickItem', { hasText: 'feature' })
   await expect(mainBranchItem).toBeVisible()
   await expect(featureBranchItem).toBeVisible()
 }

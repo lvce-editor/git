@@ -1,6 +1,6 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
-export const name = 'git.discard-tracked-file'
+export const name = 'git-api-discard-tracked-file'
 
 export const test: Test = async ({ Command, Dialog, expect, FileSystem, Git, Locator, Main, Settings, Workspace }) => {
   // arrange

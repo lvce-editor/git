@@ -1,15 +1,19 @@
+import type { Options } from 'execa'
 import * as Assert from '../Assert/Assert.ts'
 import * as Rpc from '../Rpc/Rpc.ts'
 import { getWorkspaceUris } from '../WorkspaceUris/WorkspaceUris.ts'
 
-/**
- *
- * @param {string} command
- * @param {string[]} args
- * @param {import('execa').Options} options
- * @returns
- */
-export const exec = async (command: string, args: readonly string[], options: Readonly<Record<string, unknown>>): Promise<any> => {
+export interface ExecResult {
+  readonly exitCode: number
+  readonly stderr: string
+  readonly stdout: string
+}
+
+export const exec = async (
+  command: string,
+  args: readonly string[],
+  options: Readonly<Pick<Options, 'reject'>> & Readonly<Record<string, unknown>>,
+): Promise<ExecResult> => {
   Assert.string(command)
   Assert.array(args)
   Assert.object(options)

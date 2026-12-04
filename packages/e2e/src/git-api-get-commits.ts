@@ -1,11 +1,6 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
-export const name = 'git.get-commits'
-
-type GitCommit = {
-  readonly hash: string
-  readonly message: string
-}
+export const name = 'git-api-get-commits'
 
 export const test: Test = async ({ Command, FileSystem, Git, Workspace }) => {
   // arrange
@@ -18,6 +13,11 @@ export const test: Test = async ({ Command, FileSystem, Git, Workspace }) => {
   await Workspace.setUri(workspaceDir)
 
   // act
+  type GitCommit = {
+    readonly hash: string
+    readonly message: string
+  }
+
   const commits = (await Command.execute('ExtensionHost.executeCommand', 'git.getCommits')) as readonly GitCommit[]
 
   // assert

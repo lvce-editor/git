@@ -42,8 +42,8 @@ export const test: Test = async ({ Command, expect, FileSystem, Git, Locator, Qu
   await QuickPick.open()
   await QuickPick.setValue('>Git: Merge')
   await QuickPick.selectItem('Git: Merge', { waitUntil: 'none' })
-  const branchItem = Locator('#QuickPick').locator('text=feature')
-  await expect(branchItem).toBeVisible()
+  const branchPickerInput = Locator('#QuickPick input[name="QuickPickInput"]')
+  await expect(branchPickerInput).toHaveAttribute('placeholder', 'Select a branch or tag to checkout')
   await QuickPick.selectItem('feature')
 
   // assert

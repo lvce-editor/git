@@ -1,6 +1,6 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
-export const name = 'git.createWorktree'
+export const name = 'git-api-create-worktree'
 
 // export const skip = 1
 

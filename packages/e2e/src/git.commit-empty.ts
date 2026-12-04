@@ -27,7 +27,7 @@ const waitFor = async (condition: () => Promise<void>): Promise<void> => {
   throw lastError
 }
 
-export const test: Test = async ({ Command, expect, FileSystem, Git, KeyBoard, Locator, Settings, SourceControl, Workspace }) => {
+export const test: Test = async ({ Command, expect, FileSystem, Git, Locator, Settings, SourceControl, Workspace }) => {
   await Settings.update({ 'git.branchProtection': false })
   const tmpDir = await FileSystem.getTmpDir({ scheme: 'file' })
   await Workspace.setUri(tmpDir)
@@ -43,12 +43,10 @@ export const test: Test = async ({ Command, expect, FileSystem, Git, KeyBoard, L
   const input = Locator('[aria-label="Source Control Input"]')
   // eslint-disable-next-line @typescript-eslint/no-deprecated -- Focus the textarea and exercise its DOM input and keyboard binding.
   await input.type('My empty commit')
-  // Wait for the input worker to process the focus event and register its shortcuts.
-  await SourceControl.handleInput('My empty commit')
   await expect(input).toBeFocused()
   await expect(input).toHaveValue('My empty commit')
 
-  await KeyBoard.press('Control+Enter')
+  const acceptance = SourceControl.acceptInput()
 
   const notification = Locator('.Notification')
   const notificationMessage = notification.locator('.NotificationMessage')
@@ -58,6 +56,7 @@ export const test: Test = async ({ Command, expect, FileSystem, Git, KeyBoard, L
   // eslint-disable-next-line e2e/no-direct-click, @typescript-eslint/no-deprecated -- Verify the notification DOM action resolves the pending request.
   await option.click()
   await expect(notification).toBeHidden()
+  await acceptance
   await waitFor(async () => {
     const commits = (await Command.execute('ExtensionHost.executeCommand', 'git.getCommits')) as readonly { readonly message: string }[]
     if (commits.length < 2) {

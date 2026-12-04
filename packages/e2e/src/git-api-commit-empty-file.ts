@@ -1,6 +1,6 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
-export const name = 'git.commit-empty-file'
+export const name = 'git-api-commit-empty-file'
 
 export const test: Test = async ({ FileSystem, Git, Settings, Workspace }) => {
   await Settings.update({ 'git.branchProtection': false })

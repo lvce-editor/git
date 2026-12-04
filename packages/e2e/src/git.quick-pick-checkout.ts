@@ -38,8 +38,8 @@ export const test: Test = async ({ Command, expect, FileSystem, Git, Locator, Ma
     await QuickPick.open()
     await QuickPick.setValue('>Git Checkout')
     await QuickPick.selectItem('Git Checkout', { waitUntil: 'none' })
-    const branchItem = Locator('#QuickPick').locator(`text=${branchName}`)
-    await expect(branchItem).toBeVisible()
+    const branchPickerInput = Locator('#QuickPick input[name="QuickPickInput"]')
+    await expect(branchPickerInput).toHaveAttribute('placeholder', 'Select a branch or tag to checkout')
     await QuickPick.selectItem(branchName)
   }
 

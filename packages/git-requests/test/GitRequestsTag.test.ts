@@ -1,9 +1,10 @@
 import * as GitRequestsTag from '../src/parts/GitRequestsTag/GitRequestsTag.js'
 
 class ExecError extends Error {
-  constructor(stderr) {
+  readonly stderr: string
+
+  constructor(stderr: string) {
     super('')
-    // @ts-ignore
     this.stderr = stderr
   }
 }

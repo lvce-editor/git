@@ -20,7 +20,7 @@ const getMetadata = (
 
 export const parseGitRef = (line: string): GitRef | null => {
   const [refName, objectName, peeledObjectName, symbolicRef, commitDate, authorName, subject, peeledCommitDate, peeledAuthorName, peeledSubject] =
-    line.split('\0')
+    line.split('\0', 10)
   if (!refName || !commitRegex.test(objectName) || (peeledObjectName && !commitRegex.test(peeledObjectName))) {
     return null
   }

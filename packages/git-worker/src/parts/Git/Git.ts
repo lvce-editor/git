@@ -36,7 +36,7 @@ export const exec = async ({
   }
   GitInvocations.add(cwd, args)
   const { exitCode, stderr, stdout } = await Exec.exec(gitPath, args, options)
-  if (exitCode !== ExitCode.Success && throwError) {
+  if (throwError && exitCode !== ExitCode.Success) {
     throw new ExecError(stdout, stderr, exitCode)
   }
   return {

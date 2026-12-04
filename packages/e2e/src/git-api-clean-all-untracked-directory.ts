@@ -1,6 +1,6 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
-export const name = 'git.clean-all-untracked-directory'
+export const name = 'git-api-clean-all-untracked-directory'
 
 export const test: Test = async ({ Command, FileSystem, Git, Workspace }) => {
   // arrange

@@ -1,6 +1,6 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
-export const name = 'git.checkout-restores-branch-content'
+export const name = 'git-api-checkout-restores-branch-content'
 
 export const test: Test = async ({ Command, FileSystem, Git, Settings, Workspace }) => {
   await Settings.update({ 'git.branchProtection': false })

@@ -413,8 +413,7 @@ test.skip('generateHash creates valid git hash', async (): Promise<void> => {
 
   const repo = await GitRepository.getRepository('web://test-hash')
 
-  // Access private method through any type
-  const hash = (repo as any).generateHash()
+  const hash = repo['generateHash']()
 
   expect(hash).toMatch(/^[a-f\d]{40}$/)
   expect(hash.length).toBe(40)

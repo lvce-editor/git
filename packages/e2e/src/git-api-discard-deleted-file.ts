@@ -1,6 +1,6 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
-export const name = 'git.discard-deleted-file'
+export const name = 'git-api-discard-deleted-file'
 
 export const test: Test = async ({ Command, FileSystem, Settings, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir({ scheme: 'file' })

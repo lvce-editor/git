@@ -4,11 +4,16 @@ import * as GitRepositoriesRequests from '../GitRepositoriesRequests/GitReposito
 import * as GitRequests from '../GitRequests/GitRequests.ts'
 import { toGitPath, toResourceUri, toWorkspaceUri } from '../WorkspaceUris/WorkspaceUris.ts'
 
-const parseDecorations = (stdout: string): readonly any[] => {
+export interface FileDecoration {
+  readonly decoration: 'ignore'
+  readonly uri: string
+}
+
+const parseDecorations = (stdout: string): readonly FileDecoration[] => {
   if (!stdout) {
     return []
   }
-  const decorations: any[] = []
+  const decorations: FileDecoration[] = []
   const items = stdout.split('\0')
   for (let i = 0; i < items.length; i += 4) {
     const pattern = items[i + 2]
@@ -23,7 +28,7 @@ const parseDecorations = (stdout: string): readonly any[] => {
   return decorations
 }
 
-export const getFileDecorations = async (uris: readonly string[]): Promise<readonly any[]> => {
+export const getFileDecorations = async (uris: readonly string[]): Promise<readonly FileDecoration[]> => {
   const repository = await Repositories.getCurrent()
   const gitResult = await GitRepositoriesRequests.execute({
     args: {

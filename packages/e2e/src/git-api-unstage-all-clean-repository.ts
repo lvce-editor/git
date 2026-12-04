@@ -1,6 +1,6 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
-export const name = 'git.unstage-all-clean-repository'
+export const name = 'git-api-unstage-all-clean-repository'
 
 export const test: Test = async ({ Command, FileSystem, Git, Workspace }) => {
   // arrange

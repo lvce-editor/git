@@ -1,6 +1,6 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
-export const name = 'git.create-worktree-path-with-spaces'
+export const name = 'git-api-create-worktree-path-with-spaces'
 
 const fileUriToPath = (uri: string): string => {
   const pathname = decodeURIComponent(new URL(uri).pathname)

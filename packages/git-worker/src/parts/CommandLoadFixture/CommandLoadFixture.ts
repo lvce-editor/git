@@ -111,7 +111,6 @@ const executeActions = async (actions: readonly FixtureAction[]): Promise<void> 
 
 export const commandLoadFixture = async (fixtureUrl: string): Promise<void> => {
   const importUrl = `${fixtureUrl}/git.js`
-  const module = await import(importUrl)
-  const { actions } = module
+  const { actions } = await import(importUrl)
   await executeActions(actions)
 }

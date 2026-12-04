@@ -44,10 +44,12 @@ test('a current status bar refresh finishes after an older refresh', async () =>
   execute.mockResolvedValue({ exitCode: 0 })
   refreshCheckout.mockImplementation(async (root) => {
     calls.push(`checkout:${root}`)
-    if (root === '/tmp/old') {
-      resolveStaleRefreshStarted()
-      await staleRefresh
+    if (root !== '/tmp/old') {
+      return
     }
+
+    resolveStaleRefreshStarted()
+    await staleRefresh
   })
   refreshSync.mockImplementation(async (root) => {
     calls.push(`sync:${root}`)

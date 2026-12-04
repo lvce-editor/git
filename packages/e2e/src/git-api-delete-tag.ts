@@ -1,7 +1,8 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
-export const name = 'git.deleteTag'
+export const name = 'git-api-delete-tag'
 
+// Requires the integrated Git extension and a local repository fixture for this command.
 export const skip = 1
 
 export const test: Test = async ({ Command, FileSystem, Git, Workspace }) => {

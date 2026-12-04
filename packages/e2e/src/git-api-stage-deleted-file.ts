@@ -1,6 +1,6 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
-export const name = 'git.stage-deleted-file'
+export const name = 'git-api-stage-deleted-file'
 
 export const test: Test = async ({ Command, FileSystem, Git, Settings, Workspace }) => {
   await Settings.update({ 'git.branchProtection': false })

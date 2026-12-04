@@ -29,12 +29,11 @@ export const getChangedFiles = async ({
   readonly exec: GitExec
 }): Promise<readonly GitDecoration[]> => {
   const repository = await getRepository()
-  const modifiedFiles = await GitRequestsGetModifiedFiles.getModifiedFiles({
+  const { index } = await GitRequestsGetModifiedFiles.getModifiedFiles({
     cwd: repository.path,
     exec,
     gitPath: repository.gitPath,
   })
-  const { index } = modifiedFiles
   const indexWithDecorations = getWithDecorations(index)
   return indexWithDecorations
 }

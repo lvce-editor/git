@@ -27,7 +27,7 @@ const truncate = (item, maxSize) => {
  *
  * @param {string} command
  * @param {string[]} args
- * @param {any} options
+ * @param {import('execa').Options & { cwd?: string }} options
  * @returns
  */
 export const exec = async (command, args, options) => {

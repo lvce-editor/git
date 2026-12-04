@@ -4,10 +4,10 @@ import * as RefreshAfterGitCommand from '../RefreshAfterGitCommand/RefreshAfterG
 import * as Rpc from '../Rpc/Rpc.ts'
 
 /**
- * @template Result
- * @template Args
- * @param {{id:string, fn: (args: Args)=>Promise<Result>, args: Args}} param0
- */
+@template Result
+@template Args
+@param {{id:string, fn: (args: Args)=>Promise<Result>, args: Args}} param0
+*/
 export const execute = async <Result, Args>({
   args,
   fn,
@@ -19,8 +19,9 @@ export const execute = async <Result, Args>({
     await RefreshAfterGitCommand.refreshAfterGitCommand(id)
     return r
   } catch (error) {
-    // @ts-ignore
-    error.isExpected = true
+    if (error && (typeof error === 'object' || typeof error === 'function')) {
+      Object.assign(error, { isExpected: true })
+    }
     const shouldShowError = showError || (await Rpc.invoke('Config.showErrorMessage'))
     if (shouldShowError) {
       await Rpc.invoke('Confirm.prompt', String(error))

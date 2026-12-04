@@ -1,6 +1,7 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'git.status-bar-sync'
+// Requires the integrated Git extension and its workspace-driven status bar entries.
 export const skip = 1
 
 const yieldToEventLoop = (): Promise<void> =>

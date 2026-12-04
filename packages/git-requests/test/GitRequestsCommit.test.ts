@@ -1,9 +1,10 @@
 import * as GitRequestsCommit from '../src/parts/GitRequestsCommit/GitRequestsCommit.js'
 
 class ExecError extends Error {
-  constructor(stderr) {
+  readonly stderr: string
+
+  constructor(stderr: string) {
     super('')
-    // @ts-ignore
     this.stderr = stderr
   }
 }

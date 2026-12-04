@@ -1,6 +1,6 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
-export const name = 'git.pull'
+export const name = 'git-api-pull'
 
 // export const skip = 1
 
@@ -33,7 +33,6 @@ const exec = async (
       }
     case 'pull':
       // Fallback for environments where the actual pull command is mocked through this RPC layer.
-      // @ts-ignore
       await globalThis.rpc.invoke('FileSystem.writeFile', `${options.cwd}/file.txt`, 'version 2')
       return {
         exitCode: 0,
@@ -50,10 +49,6 @@ export const mockRpc = {
     'Exec.exec': exec,
   },
   name: 'Git',
-}
-
-type GitPullWithFrom = {
-  readonly pull: (options: { readonly from?: readonly string[] }) => Promise<void>
 }
 
 export const test: Test = async ({ Command, FileSystem, Git, Settings, Workspace }) => {
@@ -85,6 +80,10 @@ export const test: Test = async ({ Command, FileSystem, Git, Settings, Workspace
   await Workspace.setUri(workspaceDirUrl)
 
   // act
+  type GitPullWithFrom = {
+    readonly pull: (options: { readonly from?: readonly string[] }) => Promise<void>
+  }
+
   await (Git as unknown as GitPullWithFrom).pull({
     from: ['origin', 'main'],
   })

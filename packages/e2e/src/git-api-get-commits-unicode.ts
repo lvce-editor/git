@@ -1,12 +1,11 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
-export const name = 'git.get-commits-unicode'
-
-type GitCommit = {
-  readonly message: string
-}
+export const name = 'git-api-get-commits-unicode'
 
 export const test: Test = async ({ Command, FileSystem, Git, Settings, Workspace }) => {
+  type GitCommit = {
+    readonly message: string
+  }
   await Settings.update({ 'git.branchProtection': false })
   const tmpDir = await FileSystem.getTmpDir({ scheme: 'file' })
   const message = '更新 résumé'

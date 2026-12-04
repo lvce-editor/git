@@ -31,8 +31,7 @@ const getWorktreePicks = (worktrees: readonly string[], currentWorktree: string)
 }
 
 export const commandDeleteWorktreeSelect = async (): Promise<string | undefined> => {
-  const repository = await Repositories.getCurrent()
-  const { gitPath, path } = repository
+  const { gitPath, path } = await Repositories.getCurrent()
   const worktrees = await GitRepositoriesRequests.execute({
     args: {
       cwd: path,

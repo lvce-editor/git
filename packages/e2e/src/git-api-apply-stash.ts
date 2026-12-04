@@ -1,6 +1,6 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
-export const name = 'git.apply-stash'
+export const name = 'git-api-apply-stash'
 
 export const test: Test = async ({ Command, FileSystem, Git, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir({ scheme: 'file' })
@@ -12,7 +12,6 @@ export const test: Test = async ({ Command, FileSystem, Git, Workspace }) => {
   await Workspace.setUri(workspaceDir)
 
   if ('applyStash' in Git) {
-    // @ts-ignore
     await Git.applyStash()
   } else {
     await Command.execute('ExtensionHost.executeCommand', 'git.applyStash')

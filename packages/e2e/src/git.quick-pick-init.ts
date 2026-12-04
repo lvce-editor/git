@@ -11,11 +11,13 @@ const yieldToEventLoop = (): Promise<void> =>
     channel.port2.postMessage(null)
   })
 
-export const name = 'git.init-quick-pick'
+export const name = 'git.quick-pick-init'
 
 const waitFor = async (condition: () => Promise<void>): Promise<void> => {
   let lastError: unknown
   const deadline = performance.now() + 5000
+  // The folder assertion checks the filesystem once while the Quick Pick command finishes asynchronously.
+  // eslint-disable-next-line e2e/no-manual-retry
   while (performance.now() < deadline) {
     try {
       await condition()

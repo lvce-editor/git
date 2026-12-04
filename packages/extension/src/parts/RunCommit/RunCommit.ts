@@ -9,7 +9,7 @@ export interface CommitDependencies {
   readonly executeCommand: (id: string, ...args: readonly unknown[]) => Promise<unknown>
   readonly getPreference: (key: string) => Promise<unknown>
   readonly getWorkspaceFolder: () => Promise<string>
-  readonly invoke: (id: string, options: Readonly<Record<string, unknown>>) => Promise<any>
+  readonly invoke: (id: string, options: Readonly<Record<string, unknown>>) => Promise<unknown>
   readonly refresh: () => Promise<void>
   readonly refreshCheckout: () => Promise<void>
   readonly setSpinning: (value: boolean) => Promise<void>
@@ -20,7 +20,7 @@ const prepareBranch = async (cwd: string, dependencies: CommitDependencies): Pro
   if ((await dependencies.getPreference('git.branchProtection')) === false) {
     return undefined
   }
-  const branch = await dependencies.invoke(GitWorkerCommandType.GitGetCurrentBranch, { cwd })
+  const branch = (await dependencies.invoke(GitWorkerCommandType.GitGetCurrentBranch, { cwd })) as string
   if (branch.trim() !== 'main') {
     return undefined
   }
@@ -43,7 +43,7 @@ const prepareBranch = async (cwd: string, dependencies: CommitDependencies): Pro
       return false
     }
   }
-  const currentBranch = await dependencies.invoke(GitWorkerCommandType.GitGetCurrentBranch, { cwd })
+  const currentBranch = (await dependencies.invoke(GitWorkerCommandType.GitGetCurrentBranch, { cwd })) as string
   if (currentBranch.trim() !== 'main') {
     throw new Error('The current branch changed while confirming the commit. Please try again.')
   }
@@ -73,7 +73,7 @@ const shouldRunPostCommitAction = async (
     return Boolean(action)
   }
   try {
-    const changes = await dependencies.invoke(GitWorkerCommandType.GitGetUpstreamChanges, { cwd })
+    const changes = (await dependencies.invoke(GitWorkerCommandType.GitGetUpstreamChanges, { cwd })) as Readonly<{ upstream?: string }> | undefined
     return !allowMissingUpstream || Boolean(changes?.upstream)
   } catch (error) {
     if (allowMissingUpstream && error instanceof Error && /no upstream|no tracking information|no such branch: 'HEAD\.\.\.'/i.test(error.message)) {
@@ -85,7 +85,7 @@ const shouldRunPostCommitAction = async (
 
 const confirmEmptyCommit = async (cwd: string, options: CommitOptions, dependencies: CommitDependencies): Promise<boolean | undefined> => {
   if (options.all && (await dependencies.invoke(GitWorkerCommandType.GitIsClean, { cwd }))) {
-    const branch = await dependencies.invoke(GitWorkerCommandType.GitGetCurrentBranch, { cwd })
+    const branch = (await dependencies.invoke(GitWorkerCommandType.GitGetCurrentBranch, { cwd })) as string
     const choice = await dependencies.executeCommand('Notification.showWithOptions', 'info', 'There are no changes to commit', [
       'Create Empty Commit',
     ])
@@ -94,7 +94,7 @@ const confirmEmptyCommit = async (cwd: string, options: CommitOptions, dependenc
     }
     if (
       (await dependencies.getWorkspaceFolder()) !== cwd ||
-      (await dependencies.invoke(GitWorkerCommandType.GitGetCurrentBranch, { cwd })) !== branch
+      ((await dependencies.invoke(GitWorkerCommandType.GitGetCurrentBranch, { cwd })) as string) !== branch
     ) {
       throw new Error('The repository changed while confirming the empty commit. Please try again.')
     }

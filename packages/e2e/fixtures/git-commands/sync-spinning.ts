@@ -1,6 +1,6 @@
 // Git command fixtures for "sync spinning" test
 
-export const gitFixtures: any = {
+export const gitFixtures = {
   '--version': {
     stdout: 'git version 2.34.1',
     stderr: '',

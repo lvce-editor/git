@@ -1,12 +1,11 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
-export const name = 'git.stage-modified-file'
-
-type GitCommit = {
-  readonly message: string
-}
+export const name = 'git-api-stage-modified-file'
 
 export const test: Test = async ({ Command, FileSystem, Git, Settings, Workspace }) => {
+  type GitCommit = {
+    readonly message: string
+  }
   await Settings.update({ 'git.branchProtection': false })
   const tmpDir = await FileSystem.getTmpDir({ scheme: 'file' })
   const fileName = 'modified.txt'

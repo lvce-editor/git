@@ -1,6 +1,6 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
-export const name = 'git.stage-unstage-outside-workspace'
+export const name = 'git-api-stage-unstage-outside-workspace'
 
 export const test: Test = async ({ FileSystem, Git, Settings, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir({ scheme: 'file' })
