@@ -18,6 +18,9 @@ export const test: Test = async ({ Command, expect, FileSystem, Git, KeyBoard, L
   await SourceControl.show()
   const sourceControl = Locator('.SourceControl')
   await expect(sourceControl).toHaveAttribute('aria-busy', 'false')
+  const items = Locator('.SourceControlItems .TreeItem')
+  const firstItem = items.nth(0)
+  await expect(firstItem).toBeVisible()
   const message = 'Ctrl+Enter auto-stage and sync'
   await SourceControl.handleInput(message)
   const input = Locator('[aria-label="Source Control Input"]')
@@ -32,6 +35,7 @@ export const test: Test = async ({ Command, expect, FileSystem, Git, KeyBoard, L
   const syncStatusBarItem = Locator('.StatusBarItem[name="git.sync"]')
   await KeyBoard.press('Control+Enter')
 
+  await expect(items).toHaveCount(0)
   await expect(input).toHaveValue('')
   await expect(syncStatusBarItem).toHaveText('0↓ 0↑')
   const localRef = await FileSystem.readFile(`${workspaceDir}/.git/refs/heads/main`)
@@ -45,6 +49,4 @@ export const test: Test = async ({ Command, expect, FileSystem, Git, KeyBoard, L
   if (commits.length !== 2 || commits[0]?.message !== message) {
     throw new Error(`Unexpected commits: ${JSON.stringify(commits)}`)
   }
-  const items = Locator('.SourceControlItems .TreeItem')
-  await expect(items).toHaveCount(0)
 }
