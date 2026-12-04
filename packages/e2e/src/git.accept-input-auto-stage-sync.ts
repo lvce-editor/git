@@ -1,32 +1,6 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
-const yieldToEventLoop = (): Promise<void> =>
-  new Promise((resolve) => {
-    const channel = new MessageChannel()
-    channel.port1.onmessage = (): void => {
-      channel.port1.close()
-      channel.port2.close()
-      resolve()
-    }
-    channel.port2.postMessage(null)
-  })
-
 export const name = 'git.accept-input-auto-stage-sync'
-
-const waitFor = async (condition: () => Promise<void>): Promise<void> => {
-  let lastError: unknown
-  const deadline = performance.now() + 5000
-  while (performance.now() < deadline) {
-    try {
-      await condition()
-      return
-    } catch (error) {
-      lastError = error
-      await yieldToEventLoop()
-    }
-  }
-  throw lastError
-}
 
 export const test: Test = async ({ Command, expect, FileSystem, Git, KeyBoard, Locator, Settings, SourceControl, Workspace }) => {
   await Settings.update({ 'git.branchProtection': false })
@@ -58,24 +32,19 @@ export const test: Test = async ({ Command, expect, FileSystem, Git, KeyBoard, L
   const syncStatusBarItem = Locator('.StatusBarItem[name="git.sync"]')
   await KeyBoard.press('Control+Enter')
 
-  // A fixed number of file reads can finish while the provider is still syncing.
-  await waitFor(async () => {
-    const [localRef, remoteRef] = await Promise.all([
-      FileSystem.readFile(`${workspaceDir}/.git/refs/heads/main`),
-      FileSystem.readFile(`${workspaceDir}/../remote.git/refs/heads/main`),
-    ])
-    if (localRef === previousRef || localRef !== remoteRef) {
-      throw new Error(`expected main to be synchronized, got local ${localRef} and remote ${remoteRef}`)
-    }
-  })
   await expect(input).toHaveValue('')
+  await expect(syncStatusBarItem).toHaveText('0↓ 0↑')
+  const localRef = await FileSystem.readFile(`${workspaceDir}/.git/refs/heads/main`)
+  if (localRef === previousRef) {
+    throw new Error('Expected the shortcut to create a commit')
+  }
+  await FileSystem.shouldHaveFile(`${workspaceDir}/../remote.git/refs/heads/main`, localRef)
   await FileSystem.shouldHaveFile(`${workspaceDir}/new-file.txt`, 'modified content')
   await FileSystem.shouldHaveFile(`${workspaceDir}/untracked.txt`, 'untracked content')
   const commits = (await Command.execute('ExtensionHost.executeCommand', 'git.getCommits')) as readonly { readonly message: string }[]
   if (commits.length !== 2 || commits[0]?.message !== message) {
     throw new Error(`Unexpected commits: ${JSON.stringify(commits)}`)
   }
-  await expect(syncStatusBarItem).toHaveText('0↓ 0↑')
   const items = Locator('.SourceControlItems .TreeItem')
   await expect(items).toHaveCount(0)
 }
