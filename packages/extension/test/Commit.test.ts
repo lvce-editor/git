@@ -82,6 +82,92 @@ test.each(['push', 'sync'])('creates and checks out a branch before committing a
   ])
 })
 
+const enableParallelPush = (): void => {
+  getPreference.mockImplementation(async (key) => (key === 'git.parallelCommitAndPush' ? true : undefined))
+}
+
+test.each(['push', 'sync'])('parallel push publishes the new branch while committing for %s', async (postCommitCommand) => {
+  enableParallelPush()
+  executeCommand.mockResolvedValue(2)
+  showQuickInput.mockResolvedValue('feature/test')
+  const commitDone = Promise.withResolvers<void>()
+  const publishStarted = Promise.withResolvers<void>()
+  invoke.mockImplementation(async (command) => {
+    if (command === 'Git.getCurrentBranch') {
+      return 'main'
+    }
+    if (command === 'Git.addAllAndCommit') {
+      await commitDone.promise
+    } else if (command === 'Git.push') {
+      publishStarted.resolve()
+    }
+    return undefined
+  })
+  const mutations = (): unknown[] => invoke.mock.calls.filter(([command]) => command !== 'Git.isClean' && command !== 'Git.getCurrentBranch')
+  const committing = commit('message', { all: true, postCommitCommand })
+  await publishStarted.promise
+  expect(mutations()).toEqual([
+    ['Git.checkout', { create: true, cwd: '/repo', ref: 'feature/test' }],
+    ['Git.addAllAndCommit', { cwd: '/repo', message: 'message', newBranch: 'feature/test', push: false }],
+    ['Git.push', { cwd: '/repo', setUpstream: ['origin', 'feature/test'] }],
+  ])
+  commitDone.resolve()
+  await committing
+  expect(mutations()).toEqual([
+    ['Git.checkout', { create: true, cwd: '/repo', ref: 'feature/test' }],
+    ['Git.addAllAndCommit', { cwd: '/repo', message: 'message', newBranch: 'feature/test', push: false }],
+    ['Git.push', { cwd: '/repo', setUpstream: ['origin', 'feature/test'] }],
+    ['Git.push', { cwd: '/repo', setUpstream: ['origin', 'feature/test'] }],
+  ])
+  expect(setSpinning).toHaveBeenLastCalledWith(false)
+})
+
+test('parallel push is not used for commits to existing branches', async () => {
+  enableParallelPush()
+  invoke.mockImplementation(async (command) => {
+    if (command === 'Git.getCurrentBranch') {
+      return 'feature/test'
+    }
+    if (command === 'Git.getUpstreamChanges') {
+      return { upstream: 'origin/feature/test' }
+    }
+    return undefined
+  })
+  await commit('message', { all: true, postCommitCommand: 'sync' })
+  expect(invoke.mock.calls.map(([command]) => command)).toEqual([
+    'Git.isClean',
+    'Git.getCurrentBranch',
+    'Git.getUpstreamChanges',
+    'Git.addAllAndCommit',
+    'Git.sync',
+  ])
+})
+
+test.each(['Git.addAllAndCommit', 'Git.push'])('parallel push reports a failure in %s without pushing again', async (failure) => {
+  enableParallelPush()
+  executeCommand.mockResolvedValue(2)
+  showQuickInput.mockResolvedValue('feature/test')
+  invoke.mockImplementation(async (command) => {
+    if (command === failure) {
+      throw new Error(`${failure} failed`)
+    }
+    return command === 'Git.getCurrentBranch' ? 'main' : undefined
+  })
+  await expect(commit('message', { all: true, postCommitCommand: 'sync' })).rejects.toThrow(`${failure} failed`)
+  expect(invoke.mock.calls.map(([command]) => command).filter((command) => command === 'Git.push')).toEqual(['Git.push'])
+  expect(setSpinning).toHaveBeenLastCalledWith(false)
+})
+
+test('parallel push is disabled by default', async () => {
+  executeCommand.mockResolvedValue(2)
+  showQuickInput.mockResolvedValue('feature/test')
+  await commit('message', { all: true, postCommitCommand: 'sync' })
+  expect(invoke.mock.calls.slice(-2)).toEqual([
+    ['Git.addAllAndCommit', { cwd: '/repo', message: 'message', newBranch: 'feature/test', push: false }],
+    ['Git.push', { cwd: '/repo', setUpstream: ['origin', 'feature/test'] }],
+  ])
+})
+
 test('canceling branch input never creates a branch, commits, or pushes', async () => {
   executeCommand.mockResolvedValue(2)
   await commit('message', { postCommitCommand: 'push' })
