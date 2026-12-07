@@ -331,6 +331,11 @@
       "type": "boolean",
       "default": true,
       "description": "Confirm before committing to the main branch."
+    },
+    "git.parallelCommitAndPush": {
+      "type": "boolean",
+      "default": false,
+      "description": "When committing to a new branch and pushing, publish the branch while committing and push the commit afterwards. This can be faster, but the branch is published even if the commit fails."
     }
   },
   "statusBarItems": [

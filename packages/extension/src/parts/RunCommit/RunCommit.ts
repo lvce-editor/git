@@ -62,6 +62,35 @@ const runPostCommitAction = async (cwd: string, action: unknown, newBranch: stri
   await dependencies.invoke(command, { cwd })
 }
 
+const commitAndPublishInParallel = async (
+  cwd: string,
+  newBranch: string,
+  command: string,
+  commitOptions: Readonly<Record<string, unknown>>,
+  dependencies: CommitDependencies,
+): Promise<void> => {
+  const pushOptions = { cwd, setUpstream: ['origin', newBranch] }
+  // Publish the new branch while committing, then push the new commit.
+  const [commitResult, publishResult] = await Promise.allSettled([
+    dependencies.invoke(command, commitOptions),
+    dependencies.invoke(GitWorkerCommandType.GitPush, pushOptions),
+  ])
+  if (commitResult.status === 'rejected') {
+    throw commitResult.reason
+  }
+  if (publishResult.status === 'rejected') {
+    throw publishResult.reason
+  }
+  await dependencies.invoke(GitWorkerCommandType.GitPush, pushOptions)
+}
+
+const shouldPublishInParallel = async (action: unknown, dependencies: CommitDependencies): Promise<boolean> => {
+  if (action !== 'push' && action !== 'sync') {
+    return false
+  }
+  return (await dependencies.getPreference('git.parallelCommitAndPush')) === true
+}
+
 const shouldRunPostCommitAction = async (
   cwd: string,
   action: unknown,
@@ -131,10 +160,12 @@ export const runCommit = async (message: string | undefined, options: CommitOpti
     }
     const runPostCommit = await shouldRunPostCommitAction(cwd, postCommitCommand, newBranch, options.all === true, dependencies)
     const command = options.all ? GitWorkerCommandType.GitAddAllAndCommit : GitWorkerCommandType.GitCommit
-    await dependencies.invoke(
-      command,
-      options.all ? { ...(allowEmpty && { allowEmpty }), cwd, message, newBranch, push: !runPostCommit } : { cwd, message },
-    )
+    const commitOptions = options.all ? { ...(allowEmpty && { allowEmpty }), cwd, message, newBranch, push: !runPostCommit } : { cwd, message }
+    if (newBranch && runPostCommit && (await shouldPublishInParallel(postCommitCommand, dependencies))) {
+      await commitAndPublishInParallel(cwd, newBranch, command, commitOptions, dependencies)
+      return
+    }
+    await dependencies.invoke(command, commitOptions)
     if (runPostCommit) {
       await runPostCommitAction(cwd, postCommitCommand, newBranch, dependencies)
     }
