@@ -8,6 +8,10 @@ export interface IsActiveDependencies {
     args: readonly string[],
     options: { readonly cwd: string; readonly reject: boolean },
   ) => Promise<{ readonly exitCode: number }>
+  /**
+  Returns false when the workspace cannot be in a repository, so git doesn't need to start.
+  */
+  readonly isPossiblyInGitRepository?: () => Promise<boolean>
   readonly refreshCheckout: (root: string) => Promise<void>
   readonly refreshSync: (root: string) => Promise<void>
 }
@@ -56,6 +60,13 @@ export const createIsActive = (dependencies: IsActiveDependencies) => {
       return false
     }
     try {
+      if (dependencies.isPossiblyInGitRepository && !(await dependencies.isPossiblyInGitRepository())) {
+        if (requestId !== state.latestRequest) {
+          return false
+        }
+        await updateStatusBars(requestId, false)
+        return false
+      }
       const { exitCode } = await dependencies.execute('git', ['rev-parse', '--git-dir'], {
         cwd: root,
         reject: false,
