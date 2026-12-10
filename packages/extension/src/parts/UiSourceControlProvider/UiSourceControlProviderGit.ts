@@ -14,6 +14,7 @@ import * as GetGroups from '../GetGroups/GetGroups.ts'
 import { createGetGroupsWithRefresh } from '../GetGroupsWithRefresh/GetGroupsWithRefresh.ts'
 import * as GetDecorations from '../GetDecorations/GetDecorations.ts'
 import * as IsActive from '../IsActive/IsActive.ts'
+import { isWorkspacePossiblyInGitRepository } from '../IsWorkspacePossiblyInGitRepository/IsWorkspacePossiblyInGitRepository.ts'
 import * as StatusBarCheckout from '../StatusBarCheckout/StatusBarCheckout.ts'
 import * as StatusBarSync from '../StatusBarSync/StatusBarSync.ts'
 
@@ -31,6 +32,7 @@ export const isActive = IsActive.createIsActive({
   clearCheckout: StatusBarCheckout.clear,
   clearSync: StatusBarSync.clear,
   execute: (command, args, options) => GitWorker.invoke('Git.exec', command, args, options),
+  isPossiblyInGitRepository: isWorkspacePossiblyInGitRepository,
   refreshCheckout: StatusBarCheckout.refresh,
   refreshSync: StatusBarSync.refresh,
 })

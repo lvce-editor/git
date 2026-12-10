@@ -77,3 +77,23 @@ test('checks Git repositories over the remote SSH scheme', async () => {
   await expect(isActive('remote-ssh', 'remote-ssh://host/work')).resolves.toBe(true)
   expect(execute).toHaveBeenCalledWith('git', ['rev-parse', '--git-dir'], { cwd: 'remote-ssh://host/work', reject: false })
 })
+
+test('does not run git outside of possible repositories', async () => {
+  const isPossiblyInGitRepository = jest.fn<NonNullable<IsActiveDependencies['isPossiblyInGitRepository']>>()
+  isPossiblyInGitRepository.mockResolvedValue(false)
+  const isActive = createIsActive({ clearCheckout, clearSync, execute, isPossiblyInGitRepository, refreshCheckout, refreshSync })
+  await expect(isActive('file', '/tmp/workspace')).resolves.toBe(false)
+  expect(execute).not.toHaveBeenCalled()
+  expect(clearCheckout).toHaveBeenCalledTimes(1)
+  expect(clearSync).toHaveBeenCalledTimes(1)
+})
+
+test('runs git in possible repositories', async () => {
+  const isPossiblyInGitRepository = jest.fn<NonNullable<IsActiveDependencies['isPossiblyInGitRepository']>>()
+  isPossiblyInGitRepository.mockResolvedValue(true)
+  execute.mockResolvedValue({ exitCode: 0 })
+  const isActive = createIsActive({ clearCheckout, clearSync, execute, isPossiblyInGitRepository, refreshCheckout, refreshSync })
+  await expect(isActive('file', '/tmp/workspace')).resolves.toBe(true)
+  expect(execute).toHaveBeenCalledWith('git', ['rev-parse', '--git-dir'], { cwd: '/tmp/workspace', reject: false })
+  expect(refreshCheckout).toHaveBeenCalledWith('/tmp/workspace')
+})

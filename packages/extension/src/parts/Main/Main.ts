@@ -9,6 +9,7 @@ import {
 import * as ExtensionHostCommand from '../ExtensionHostCommand/ExtensionHostCommand.ts'
 import * as GutterDecorationProvider from '../GutterDecorationProvider/GutterDecorationProvider.ts'
 import * as InlineBlameProvider from '../InlineBlameProvider/InlineBlameProvider.ts'
+import { isWorkspacePossiblyInGitRepository } from '../IsWorkspacePossiblyInGitRepository/IsWorkspacePossiblyInGitRepository.ts'
 import { runFetchOnWorkspaceOpen } from '../RunFetchOnWorkspaceOpen/RunFetchOnWorkspaceOpen.ts'
 import * as StatusBarCheckout from '../StatusBarCheckout/StatusBarCheckout.ts'
 import * as StatusBarSync from '../StatusBarSync/StatusBarSync.ts'
@@ -34,6 +35,10 @@ export const activate = async (): Promise<void> => {
   registerEditorLineDecorationProvider(InlineBlameProvider)
   StatusBarCheckout.initialize()
   StatusBarSync.initialize()
+  // Outside of repositories the status bar items stay empty; don't start git.
+  if (!(await isWorkspacePossiblyInGitRepository())) {
+    return
+  }
   await StatusBarCheckout.refresh()
   await StatusBarSync.refresh()
   await runFetchOnWorkspaceOpen({
