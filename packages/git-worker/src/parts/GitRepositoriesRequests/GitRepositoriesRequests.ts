@@ -3,6 +3,27 @@
 import * as RefreshAfterGitCommand from '../RefreshAfterGitCommand/RefreshAfterGitCommand.ts'
 import * as Rpc from '../Rpc/Rpc.ts'
 
+// Remote operations update the same remote-tracking refs. Running them
+// concurrently, for example a pull while the workspace-open fetch is still
+// running, makes Git fail with "incorrect old value provided".
+const remoteOperationIds = new Set(['fetch', 'fetchPrune', 'pull', 'pullAndRebase', 'sync'])
+
+const state: { remoteOperationQueue: Promise<void> } = {
+  remoteOperationQueue: Promise.resolve(),
+}
+
+const runRemoteOperation = async <Result>(fn: () => Promise<Result>): Promise<Result> => {
+  const previous = state.remoteOperationQueue
+  const { promise: finished, resolve: finish } = Promise.withResolvers<void>()
+  state.remoteOperationQueue = finished
+  try {
+    await previous
+    return await fn()
+  } finally {
+    finish()
+  }
+}
+
 /**
 @template Result
 @template Args
@@ -15,7 +36,7 @@ export const execute = async <Result, Args>({
   showError = false,
 }: Readonly<{ args: Args; fn: (args: Args) => Promise<Result>; id: string; showError?: boolean }>): Promise<Result> => {
   try {
-    const r = await fn(args)
+    const r = remoteOperationIds.has(id) ? await runRemoteOperation(() => fn(args)) : await fn(args)
     await RefreshAfterGitCommand.refreshAfterGitCommand(id)
     return r
   } catch (error) {

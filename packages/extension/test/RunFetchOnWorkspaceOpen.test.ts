@@ -16,6 +16,14 @@ test('fetches when fetch on workspace open is enabled', async () => {
   expect(fetch).toHaveBeenCalledTimes(1)
 })
 
+test('fetches by default when fetch on workspace open is not configured', async () => {
+  getRunFetchOnWorkspaceOpen.mockResolvedValue(undefined)
+
+  await runFetchOnWorkspaceOpen({ fetch, getRunFetchOnWorkspaceOpen })
+
+  expect(fetch).toHaveBeenCalledTimes(1)
+})
+
 test('does not fetch when fetch on workspace open is disabled', async () => {
   getRunFetchOnWorkspaceOpen.mockResolvedValue(false)
 
