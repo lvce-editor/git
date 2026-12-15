@@ -103,3 +103,53 @@ test('execute does not show requested Git errors twice when the preference is en
   expect(mockInvoke).toHaveBeenCalledTimes(1)
   expect(mockInvoke).toHaveBeenCalledWith('Confirm.prompt', String(error))
 })
+
+test('execute runs remote operations one after another', async (): Promise<void> => {
+  const events: string[] = []
+  const fetchStarted = Promise.withResolvers<void>()
+  const fetchFinished = Promise.withResolvers<void>()
+  const fetch = jest.fn<TestRequest>().mockImplementation(async () => {
+    events.push('fetch:start')
+    fetchStarted.resolve()
+    await fetchFinished.promise
+    events.push('fetch:end')
+  })
+  const pull = jest.fn<TestRequest>().mockImplementation(async () => {
+    events.push('pull:start')
+  })
+
+  const fetchPromise = GitRepositoriesRequests.execute({ args: { value: 1 }, fn: fetch, id: 'fetch' })
+  const pullPromise = GitRepositoriesRequests.execute({ args: { value: 2 }, fn: pull, id: 'pull' })
+  await fetchStarted.promise
+
+  expect(pull).not.toHaveBeenCalled()
+
+  fetchFinished.resolve()
+  await Promise.all([fetchPromise, pullPromise])
+
+  expect(events).toEqual(['fetch:start', 'fetch:end', 'pull:start'])
+})
+
+test('execute runs a queued remote operation after the previous one fails', async (): Promise<void> => {
+  const error = new Error('fetch failed')
+  const fetch = jest.fn<TestRequest>().mockRejectedValue(error)
+  const pull = jest.fn<TestRequest>().mockResolvedValue('pulled')
+
+  const fetchPromise = GitRepositoriesRequests.execute({ args: { value: 1 }, fn: fetch, id: 'fetch' })
+  const pullPromise = GitRepositoriesRequests.execute({ args: { value: 2 }, fn: pull, id: 'pull' })
+
+  await expect(fetchPromise).rejects.toBe(error)
+  await expect(pullPromise).resolves.toBe('pulled')
+})
+
+test('execute does not queue local operations behind remote operations', async (): Promise<void> => {
+  const fetchFinished = Promise.withResolvers<void>()
+  const fetch = jest.fn<TestRequest>().mockReturnValue(fetchFinished.promise)
+  const stage = jest.fn<TestRequest>().mockResolvedValue('staged')
+
+  const fetchPromise = GitRepositoriesRequests.execute({ args: { value: 1 }, fn: fetch, id: 'fetch' })
+  await expect(GitRepositoriesRequests.execute({ args: { value: 2 }, fn: stage, id: 'stage' })).resolves.toBe('staged')
+
+  fetchFinished.resolve()
+  await fetchPromise
+})
