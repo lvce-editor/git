@@ -64,6 +64,7 @@
     "onCommand:git.undoLastCommit",
     "onCommand:git.selectBranch",
     "onCommand:git.showBranchPicker",
+    "onCommand:git.showOutput",
     "onCommand:git.setConfig",
     "onCommand:git.checkoutRef",
     "onCommand:git.unstash",
@@ -76,7 +77,14 @@
     "onStatusBarItem",
     "onCommand:git.getPullRequestDefaults",
     "onSourceControl:remote-ssh",
-    "onCommand:git.addToGitignore"
+    "onCommand:git.addToGitignore",
+    "onOutput"
+  ],
+  "outputChannels": [
+    {
+      "id": "git",
+      "label": "Git"
+    }
   ],
   "commands": [
     {
@@ -90,6 +98,10 @@
     {
       "id": "git.showBranchPicker",
       "label": "Git: Show Branch Picker"
+    },
+    {
+      "id": "git.showOutput",
+      "label": "Git: Show Git Output"
     },
     {
       "id": "git.loadFixture",

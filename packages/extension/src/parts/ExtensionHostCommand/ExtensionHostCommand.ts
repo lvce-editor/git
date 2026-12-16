@@ -38,6 +38,7 @@ export * as GitStageAllMergeChanges from './ExtensionHostCommandGitStageAllMerge
 export * as GitStash from './ExtensionHostCommandGitStash.ts'
 export * as GitSetConfig from './ExtensionHostCommandGitSetConfig.ts'
 export * as GitShowBranchPicker from './ExtensionHostCommandGitShowBranchPicker.ts'
+export * as GitShowOutput from './ExtensionHostCommandGitShowOutput.ts'
 export * as GitSync from './ExtensionHostCommandGitSync.ts'
 export * as GitSyncRebase from './ExtensionHostCommandGitSyncRebase.ts'
 export * as GitUndoLastCommit from './ExtensionHostCommandGitUndoLastCommit.ts'

@@ -15,9 +15,15 @@ export const exec = async (command, args, options) => {
   Assert.object(options)
   const start = performance.now()
   const invoke = getInvoke(options.cwd)
-  const { stdout, stderr, exitCode } = await invoke('Exec.exec', command, args, options)
-  const end = performance.now()
-  Trace.trace(`git ${args.join(' ')} (${(end - start).toFixed(1)}ms)\n${stdout}\n${stderr}`)
+  let result
+  try {
+    result = await invoke('Exec.exec', command, args, options)
+  } catch (error) {
+    void Trace.trace(args, performance.now() - start, String(error))
+    throw error
+  }
+  const { stdout, stderr, exitCode } = result
+  void Trace.trace(args, performance.now() - start, typeof stderr === 'string' ? stderr : '')
   return {
     stdout,
     stderr,
