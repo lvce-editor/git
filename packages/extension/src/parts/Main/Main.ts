@@ -1,5 +1,6 @@
 import {
   activate as activateExtensionApi,
+  createOutputChannel,
   getPreference,
   registerCommand,
   registerEditorGutterDecorationProvider,
@@ -7,6 +8,7 @@ import {
   registerSourceControlProvider,
 } from '@lvce-editor/api'
 import * as ExtensionHostCommand from '../ExtensionHostCommand/ExtensionHostCommand.ts'
+import * as GitOutputChannel from '../GitOutputChannel/GitOutputChannel.ts'
 import * as GutterDecorationProvider from '../GutterDecorationProvider/GutterDecorationProvider.ts'
 import * as InlineBlameProvider from '../InlineBlameProvider/InlineBlameProvider.ts'
 import { isWorkspacePossiblyInGitRepository } from '../IsWorkspacePossiblyInGitRepository/IsWorkspacePossiblyInGitRepository.ts'
@@ -25,6 +27,7 @@ export const activate = async (): Promise<void> => {
   }
   state.isActivated = true
   await activateExtensionApi()
+  GitOutputChannel.initialize(createOutputChannel)
 
   for (const command of Object.values(ExtensionHostCommand)) {
     registerCommand(command)

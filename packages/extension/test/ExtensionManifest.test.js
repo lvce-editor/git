@@ -72,3 +72,10 @@ test('describes Git settings', () => {
   expect(configuration['git.runFetchOnWorkspaceOpen'].description).toBeTruthy()
   expect(configuration['git.branchProtection'].description).toBeTruthy()
 })
+
+test('contributes the show git output command and git output channel', () => {
+  const manifest = JSON.parse(readFileSync(new URL('../extension.json', import.meta.url), 'utf8'))
+  expect(manifest.commands).toContainEqual({ id: 'git.showOutput', label: 'Git: Show Git Output' })
+  expect(manifest.activation).toContain('onCommand:git.showOutput')
+  expect(manifest.outputChannels).toEqual([{ id: 'git', label: 'Git' }])
+})
