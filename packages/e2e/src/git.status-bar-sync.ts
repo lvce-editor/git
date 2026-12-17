@@ -29,7 +29,7 @@ const waitFor = async (condition: () => Promise<void>): Promise<void> => {
   throw lastError
 }
 
-export const test: Test = async ({ Command, expect, FileSystem, Git, Locator, Settings, SideBar, Workspace }) => {
+export const test: Test = async ({ Command, expect, FileSystem, Git, Locator, Settings, SideBar, StatusBar, Workspace }) => {
   await Settings.update({ 'git.branchProtection': false })
   // arrange
   const tmpDir = await FileSystem.getTmpDir({ scheme: 'file' })
@@ -52,7 +52,7 @@ export const test: Test = async ({ Command, expect, FileSystem, Git, Locator, Se
   await expect(syncIcon).toBeVisible()
 
   // act
-  await Command.execute('StatusBar.handleClick', 'git.sync')
+  await StatusBar.click('git.sync')
 
   // assert
   await waitFor(() => expect(syncStatusBarItem).toHaveText('0↓ 0↑'))

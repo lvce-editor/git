@@ -27,8 +27,5 @@ export const test: Test = async ({ Command, expect, FileSystem, Locator, Workspa
   await Workspace.setUri(tmpDir)
   const verifyFixtureUrl = import.meta.resolve('../fixtures/git-api-push-verify')
   await Command.execute('ExtensionHost.executeCommand', 'git.loadFixture', verifyFixtureUrl)
-  const content = await FileSystem.readFile(`${verifyDir}/new-file.txt`)
-  if (content !== 'pushed content') {
-    throw new Error(`expected pushed content, got ${content}`)
-  }
+  await FileSystem.shouldHaveFile(`${verifyDir}/new-file.txt`, 'pushed content')
 }

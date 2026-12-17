@@ -20,10 +20,7 @@ export const test: Test = async ({ Command, FileSystem, Git, Workspace }) => {
 
   // assert
   await FileSystem.shouldHaveFile(`${workspaceDir}/cherry-picked.txt`, 'picked content')
-  const headContent = await FileSystem.readFile(`${workspaceDir}/.git/HEAD`)
-  if (headContent !== 'ref: refs/heads/main\n') {
-    throw new Error(`expected HEAD to stay on main, got ${headContent}`)
-  }
+  await FileSystem.shouldHaveFile(`${workspaceDir}/.git/HEAD`, 'ref: refs/heads/main\n')
   const commits = await Command.execute('ExtensionHost.executeCommand', 'git.getCommits')
   if (!Array.isArray(commits)) {
     throw new TypeError(`expected commits to be an array, got ${commits}`)
