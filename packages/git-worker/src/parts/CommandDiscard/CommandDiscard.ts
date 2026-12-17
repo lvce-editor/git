@@ -28,6 +28,7 @@ export const commandDiscard = async (file: string): Promise<void> => {
   await GitRepositoriesRequests.execute({
     args: {
       confirm: Confirm.confirm,
+      confirmRestore: Confirm.confirmRestore,
       cwd: repository.path,
       exec: Git.exec,
       file,

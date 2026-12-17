@@ -1,5 +1,6 @@
 import {
   confirm,
+  executeCommand,
   exists as fileSystemExists,
   getPreference,
   getUserDataDir as getUserDataDirFromApi,
@@ -93,7 +94,10 @@ export const stat = async (uri) => {
   return statFromApi(uri)
 }
 
-export const confirmPrompt = async (message) => {
+export const confirmPrompt = async (message, options?: { readonly confirmMessage?: string }) => {
+  if (options) {
+    return Boolean(await executeCommand('ConfirmPrompt.prompt', message, options))
+  }
   return confirm(message)
 }
 
