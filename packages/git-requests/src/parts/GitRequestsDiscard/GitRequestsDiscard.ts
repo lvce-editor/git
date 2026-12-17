@@ -19,8 +19,18 @@ const partitionFiles = (files: readonly string[], untracked: readonly string[]):
   }
 }
 
+const getBaseName = (file: string): string => {
+  const parts = file.split(/[\\/]/)
+  return parts.at(-1) || file
+}
+
+const isDeleted = (statusFiles: readonly { readonly file: string; readonly status: number }[], file: string): boolean => {
+  return statusFiles.some((item) => item.file === file && item.status === FileStateType.Deleted)
+}
+
 export const discard = async ({
   confirm,
+  confirmRestore,
   cwd,
   exec,
   file,
@@ -29,20 +39,25 @@ export const discard = async ({
   remove,
 }: GitRequestContext & {
   readonly confirm: (message: string) => boolean | Promise<boolean>
+  readonly confirmRestore?: (message: string) => boolean | Promise<boolean>
   readonly file: string
   readonly refresh?: () => void | Promise<void>
   readonly remove: (path: string) => void | Promise<void>
 }): Promise<void> => {
   try {
-    const confirmResult = await confirm(`Are you sure you want to discard ${file}`)
-    if (!confirmResult) {
-      return
-    }
     const status = await getModifiedFiles({
       cwd,
       exec,
       gitPath,
     })
+    // Discarding a deleted file restores it, so ask about restoring instead.
+    const confirmResult =
+      confirmRestore && isDeleted(status.index, file)
+        ? await confirmRestore(`Are you sure you want to restore '${getBaseName(file)}'?`)
+        : await confirm(`Are you sure you want to discard ${file}`)
+    if (!confirmResult) {
+      return
+    }
     const untracked = status.index.filter((item) => item.status === FileStateType.Untracked).map((item) => item.file)
 
     const { toDelete, toRestore } = partitionFiles([file], untracked)

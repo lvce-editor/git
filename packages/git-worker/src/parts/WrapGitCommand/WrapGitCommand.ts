@@ -25,6 +25,7 @@ export const wrapGitCommand =
       repositoryPath: targetPath,
       ...args,
       confirm: Confirm.confirm,
+      confirmRestore: Confirm.confirmRestore,
       exec: Git.exec,
       getRepository,
     } as unknown as Args)
