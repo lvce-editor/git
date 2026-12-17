@@ -14,14 +14,22 @@ const getStatusY = (line: string): string => {
   return line[1]
 }
 
+const BELL = '\u{7}'
+const BACKSPACE = '\u{8}'
+const FORM_FEED = '\u{C}'
+const LINE_FEED = '\u{A}'
+const CARRIAGE_RETURN = '\u{D}'
+const TAB = '\u{9}'
+const VERTICAL_TAB = '\u{B}'
+
 const gitPathEscapeMap: Readonly<Record<string, string>> = {
-  a: '\u{7}',
-  b: '\u{8}',
-  f: '\u{C}',
-  n: '\u{A}',
-  r: '\u{D}',
-  t: '\u{9}',
-  v: '\u{B}',
+  a: BELL,
+  b: BACKSPACE,
+  f: FORM_FEED,
+  n: LINE_FEED,
+  r: CARRIAGE_RETURN,
+  t: TAB,
+  v: VERTICAL_TAB,
 }
 
 const decodeGitPath = (path: string): string => {

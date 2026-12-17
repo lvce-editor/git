@@ -11,11 +11,11 @@ export const test: Test = async ({ Command, FileSystem, Git, Settings, Workspace
   await Workspace.setUri(tmpDir)
   const fixtureUrl = import.meta.resolve('../fixtures/git-api-branch')
   await Command.execute('ExtensionHost.executeCommand', 'git.loadFixture', fixtureUrl)
+  await FileSystem.writeFile(`${workspaceDir}/${fileName}`, 'modified content')
   await Workspace.setUri(workspaceDir)
   await Settings.update({
     'git.confirmDiscard': false,
   })
-  await FileSystem.writeFile(`${workspaceDir}/${fileName}`, 'modified content')
 
   // act
   await Command.execute('ExtensionHost.executeCommand', 'git.discard', fileName)

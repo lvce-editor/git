@@ -10,8 +10,8 @@ export const test: Test = async ({ Command, FileSystem, Git, Workspace }) => {
   await Workspace.setUri(tmpDir)
   const fixtureUrl = import.meta.resolve('../fixtures/git-api-branch')
   await Command.execute('ExtensionHost.executeCommand', 'git.loadFixture', fixtureUrl)
-  await Workspace.setUri(workspaceDir)
   await FileSystem.writeFile(`${workspaceDir}/file.txt`, 'modified content')
+  await Workspace.setUri(workspaceDir)
 
   // act
   await Git.cleanAll()

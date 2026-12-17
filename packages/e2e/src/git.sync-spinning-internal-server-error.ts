@@ -7,9 +7,9 @@ export const skip = true
 
 export const test: Test = async ({ expect, FileSystem, Locator, Main, QuickPick, Settings, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir({ scheme: 'file' })
-  await Workspace.setUri(tmpDir)
   const file = `${tmpDir}/test.txt`
   await FileSystem.writeFile(file, 'div')
+  await Workspace.setUri(tmpDir)
   const gitPath = await FileSystem.createExecutableFrom('fixtures/git.sync-spinning-internal-server-error/git.js')
   await Settings.update({ 'git.path': gitPath })
   await Main.openUri(file)

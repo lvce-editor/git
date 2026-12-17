@@ -22,4 +22,6 @@ export const test: Test = async ({ Command, expect, FileSystem, Locator, QuickPi
   await expect(cloudIcon).toBeVisible()
   await QuickPick.selectItem('main')
   await branchPickerPromise
+  const quickPick = Locator('#QuickPick')
+  await expect(quickPick).toBeHidden()
 }

@@ -9,8 +9,8 @@ export const test: Test = async ({ Command, expect, FileSystem, Locator, SideBar
 
   await Workspace.setUri(tmpDir)
   await Command.execute('ExtensionHost.executeCommand', 'git.loadFixture', import.meta.resolve('../fixtures/git-api-branch'))
-  await Workspace.setUri(workspaceDir)
   await FileSystem.writeFile(`${workspaceDir}/${fileName}`, 'new file contents')
+  await Workspace.setUri(workspaceDir)
   await SideBar.open('Source Control')
 
   const file = Locator('.SourceControlItems .TreeItem').nth(1)

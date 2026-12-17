@@ -10,11 +10,11 @@ export const test: Test = async ({ Command, FileSystem, Settings, Workspace }) =
   await Workspace.setUri(tmpDir)
   const fixtureUrl = import.meta.resolve('../fixtures/git-api-deleted-file')
   await Command.execute('ExtensionHost.executeCommand', 'git.loadFixture', fixtureUrl)
+  await FileSystem.writeFile(`${workspaceDir}/${fileName}`, 'modified nested content')
   await Workspace.setUri(workspaceDir)
   await Settings.update({
     'git.confirmDiscard': false,
   })
-  await FileSystem.writeFile(`${workspaceDir}/${fileName}`, 'modified nested content')
 
   await Command.execute('ExtensionHost.executeCommand', 'git.discard', fileName)
 

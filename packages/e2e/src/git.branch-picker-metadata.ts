@@ -27,4 +27,6 @@ export const test: Test = async ({ Command, expect, FileSystem, Locator, QuickPi
   await expect(description).toContainText('Feature commit')
   await QuickPick.selectItem('feature')
   await branchPickerPromise
+  const quickPick = Locator('#QuickPick')
+  await expect(quickPick).toBeHidden()
 }

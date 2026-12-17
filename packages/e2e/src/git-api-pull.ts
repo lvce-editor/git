@@ -62,11 +62,11 @@ export const test: Test = async ({ Command, FileSystem, Git, Settings, Workspace
   const fileName = 'file.txt'
   const gitPath = /^[A-Za-z]:/.test(tmpDir) ? 'file:///C:/Program%20Files/Git/cmd/git.exe' : 'file:///usr/bin/git'
 
+  await FileSystem.mkdir(upstreamDirUrl)
   await Workspace.setUri(tmpDirUrl)
   await Settings.update({
     'git.path': gitPath,
   })
-  await FileSystem.mkdir(upstreamDirUrl)
   await Command.execute('Exec.exec', gitPath, ['-C', upstreamDir, 'init', '--initial-branch', 'main'], {})
   await Command.execute('Exec.exec', gitPath, ['-C', upstreamDir, 'config', 'user.name', 'Test User'], {})
   await Command.execute('Exec.exec', gitPath, ['-C', upstreamDir, 'config', 'user.email', 'test@example.com'], {})

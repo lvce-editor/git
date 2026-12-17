@@ -9,8 +9,8 @@ export const test: Test = async ({ Command, FileSystem, Git, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir({ scheme: 'file' })
   const fileName = 'file.txt'
 
-  await Workspace.setUri(tmpDir)
   await FileSystem.writeFile(`${tmpDir}/${fileName}`, 'staged content')
+  await Workspace.setUri(tmpDir)
   await Git.init()
 
   // act

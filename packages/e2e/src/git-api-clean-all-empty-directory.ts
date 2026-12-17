@@ -7,8 +7,8 @@ export const test: Test = async ({ Command, FileSystem, Git, Workspace }) => {
   const workspaceDir = `${tmpDir}/workspace`
   await Workspace.setUri(tmpDir)
   await Command.execute('ExtensionHost.executeCommand', 'git.loadFixture', import.meta.resolve('../fixtures/git-api-branch'))
-  await Workspace.setUri(workspaceDir)
   await FileSystem.mkdir(`${workspaceDir}/empty`)
+  await Workspace.setUri(workspaceDir)
 
   await Git.cleanAll()
 

@@ -5,7 +5,8 @@ import * as StatusBarSync from '../StatusBarSync/StatusBarSync.ts'
 
 export const id = CommandId.GitPush
 
-export const execute = async (options = undefined) => {
+// Extension host command arguments are untyped at runtime.
+export const execute = async (options?: unknown) => {
   try {
     if (options && typeof options === 'object') {
       return await GitWorker.invoke(GitWorkerCommandType.GitPush, options)

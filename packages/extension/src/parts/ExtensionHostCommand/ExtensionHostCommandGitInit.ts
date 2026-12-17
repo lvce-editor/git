@@ -12,6 +12,7 @@ type GitInitOptions = {
 
 export const execute = async (options: GitInitOptions = {}) => {
   const initOptions =
+    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- extension host command arguments are untyped at runtime
     typeof options === 'object' && options
       ? {
           bare: options.bare,

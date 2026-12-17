@@ -7,8 +7,8 @@ export const test: Test = async ({ FileSystem, Git, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir({ scheme: 'file' })
   const fileName = 'file with spaces.txt'
 
-  await Workspace.setUri(tmpDir)
   await FileSystem.writeFile(`${tmpDir}/${fileName}`, 'spaced path')
+  await Workspace.setUri(tmpDir)
   await Git.init()
 
   // act

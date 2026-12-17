@@ -11,11 +11,11 @@ export const test: Test = async ({ Command, FileSystem, Git, Settings, Workspace
   const workspaceDir = `${tmpDir}/workspace`
   await Workspace.setUri(tmpDir)
   await Command.execute('ExtensionHost.executeCommand', 'git.loadFixture', import.meta.resolve('../fixtures/git-api-branch'))
-  await Workspace.setUri(workspaceDir)
   await FileSystem.setFiles([
     { content: 'staged change', uri: `${workspaceDir}/file.txt` },
     { content: 'not staged', uri: `${workspaceDir}/untracked.txt` },
   ])
+  await Workspace.setUri(workspaceDir)
   await Git.stage('file.txt')
 
   await Command.execute('ExtensionHost.executeCommand', 'git.commitStaged', 'commit tracked modification')

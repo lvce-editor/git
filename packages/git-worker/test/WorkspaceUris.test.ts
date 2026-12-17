@@ -26,7 +26,7 @@ test.each(['remote-ssh://other/work/a', 'remote-ssh://user@host:2223/work/a', 'r
 test.each(['remote-ssh://host/work?query', 'remote-ssh://host/work#fragment', 'remote-ssh://host/work%00', 'remote-ssh://user:password@host/work'])(
   'rejects invalid remote URI: %s',
   (uri) => {
-    expect(() => toRemoteUri(uri)).toThrow()
+    expect(() => toRemoteUri(uri)).toThrow(/^Invalid remote workspace URI|must not contain a null byte$/)
   },
 )
 

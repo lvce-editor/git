@@ -52,6 +52,7 @@ export const test: Test = async ({ Command, expect, FileSystem, Git, Locator, Se
   await expect(syncIcon).toBeVisible()
 
   // act
+  // eslint-disable-next-line e2e/no-direct-click -- StatusBar.click is the typed test API for status bar items, not a DOM click
   await StatusBar.click('git.sync')
 
   // assert
