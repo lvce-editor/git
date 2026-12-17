@@ -411,6 +411,11 @@
     ],
     "merge-item": [
       {
+        "command": "git.openFile",
+        "label": "Open File",
+        "icon": "GoToFile"
+      },
+      {
         "command": "git.stage",
         "label": "Stage File",
         "icon": "Add"
