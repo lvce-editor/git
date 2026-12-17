@@ -70,7 +70,7 @@ test('ordinary staged commits leave unrelated unstaged changes out', async () =>
 })
 test('status errors propagate instead of reporting a clean repository', async () => {
   await rm(join(state.cwd, '.git'), { force: true, recursive: true })
-  await expect(isClean({ cwd: state.cwd, exec, gitPath: 'git' })).rejects.toThrow()
+  await expect(isClean({ cwd: state.cwd, exec, gitPath: 'git' })).rejects.toThrow('Command failed: git status')
 })
 
 test('an empty repository can create its first empty commit', async () => {

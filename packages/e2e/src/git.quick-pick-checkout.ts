@@ -10,10 +10,10 @@ export const test: Test = async ({ Command, expect, FileSystem, Git, Locator, Ma
   await Workspace.setUri(tmpDir)
   const fixtureUrl = import.meta.resolve('../fixtures/git-api-checkout')
   await Command.execute('ExtensionHost.executeCommand', 'git.loadFixture', fixtureUrl)
+  await FileSystem.writeFile(`${workspaceDir}/main-only.txt`, 'main only')
   await Workspace.setUri(workspaceDir)
 
   await Settings.update({ 'git.branchProtection': false })
-  await FileSystem.writeFile(`${workspaceDir}/main-only.txt`, 'main only')
   await Git.add('main-only.txt')
   await Git.commit('Add main-only file')
   await Git.checkout('feature')

@@ -23,9 +23,6 @@ export const getCurrent = async (): Promise<WorkspaceUris & { gitPath: string; g
     }
   }
   const git = await GitFind.findGit(workspaceUris.remoteWorkspaceUri)
-  if (!git) {
-    throw new Error('git binary not found')
-  }
   GitStates.set(path, {
     gitPath: git.path,
     gitRepositories: [{ groups: [], uri: path }],

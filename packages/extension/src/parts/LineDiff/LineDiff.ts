@@ -12,7 +12,7 @@ const setMatch = (oldMap: AlignmentEntry[], newMap: AlignmentEntry[], oldIndex: 
 }
 
 const makeDiffMap = (oldLines: readonly string[], newLines: readonly string[]) => {
-  const map: Record<string, { nc: number; oc: number; oldLineNumber: number }> = Object.create(null)
+  const map: Record<string, { nc: number; oc: number; oldLineNumber: number } | undefined> = Object.create(null)
   const newMap: AlignmentEntry[] = []
   for (const line of newLines) {
     const entry = (map[line] ||= { nc: 0, oc: 0, oldLineNumber: -1 })

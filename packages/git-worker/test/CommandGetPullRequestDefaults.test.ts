@@ -81,9 +81,9 @@ test('rejects detached HEAD', async () => {
 })
 test('rejects missing remote', async () => {
   await run('remote', 'remove', 'origin')
-  await expect(commandGetPullRequestDefaults()).rejects.toThrow()
+  await expect(commandGetPullRequestDefaults()).rejects.toThrow('Command failed: git remote get-url')
 })
 test('rejects repositories with no commits', async () => {
   await run('checkout', '--orphan', 'empty')
-  await expect(commandGetPullRequestDefaults()).rejects.toThrow()
+  await expect(commandGetPullRequestDefaults()).rejects.toThrow('Command failed: git log')
 })

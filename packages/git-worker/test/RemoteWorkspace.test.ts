@@ -2,6 +2,8 @@
 import { beforeEach, expect, jest, test } from '@jest/globals'
 import type * as Rpc from '../src/parts/Rpc/Rpc.ts'
 
+const NUL = '\u{0}'
+
 const invoke = jest.fn<typeof Rpc.invoke>()
 jest.unstable_mockModule('../src/parts/Rpc/Rpc.ts', () => ({ invoke }))
 
@@ -83,7 +85,7 @@ test.each(['ignored%20%23%25.txt', 'ignored #%.txt'])('ignore decorations preser
     if (method === 'Config.getWorkspaceFolder') {
       return workspaceUri
     }
-    return { exitCode: 0, stderr: '', stdout: '.gitignore\u{0}1\u{0}ignored*\u{0}/home/me/project %/ignored #%.txt\u{0}' }
+    return { exitCode: 0, stderr: '', stdout: ['.gitignore', '1', 'ignored*', '/home/me/project %/ignored #%.txt', ''].join(NUL) }
   })
   await expect(getFileDecorations([uri])).resolves.toEqual([{ decoration: 'ignore', uri }])
   expect(invoke).toHaveBeenLastCalledWith(

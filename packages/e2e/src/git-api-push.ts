@@ -24,10 +24,7 @@ export const test: Test = async ({ Command, FileSystem, Git, Workspace }) => {
   await Workspace.setUri(tmpDir)
   const verifyFixtureUrl = import.meta.resolve('../fixtures/git-api-push-verify')
   await Command.execute('ExtensionHost.executeCommand', 'git.loadFixture', verifyFixtureUrl)
-  const content = await FileSystem.readFile(`${verifyDir}/new-file.txt`)
-  if (content !== 'pushed content') {
-    throw new Error(`expected pushed content, got ${content}`)
-  }
+  await FileSystem.shouldHaveFile(`${verifyDir}/new-file.txt`, 'pushed content')
   const config = await FileSystem.readFile(`${workspaceDir}/.git/config`)
   if (!config.includes('[branch "main"]') || !config.includes('remote = origin') || !config.includes('merge = refs/heads/main')) {
     throw new Error(`expected main to track origin/main, got ${config}`)

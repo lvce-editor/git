@@ -8,9 +8,9 @@ export const test: Test = async ({ FileSystem, Git, Workspace }) => {
   const folderName = 'nested'
   const fileName = `${folderName}/file.txt`
 
-  await Workspace.setUri(tmpDir)
   await FileSystem.mkdir(`${tmpDir}/${folderName}`)
   await FileSystem.writeFile(`${tmpDir}/${fileName}`, 'nested content')
+  await Workspace.setUri(tmpDir)
   await Git.init()
 
   // act

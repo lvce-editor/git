@@ -10,7 +10,6 @@ export const test: Test = async ({ Command, FileSystem, Git, Settings, Workspace
   const tmpDir = await FileSystem.getTmpDir({ scheme: 'file' })
   const stagedFile = 'staged.txt'
   const unstagedFile = 'unstaged.txt'
-  await Workspace.setUri(tmpDir)
   await FileSystem.setFiles([
     {
       content: 'staged content',
@@ -21,6 +20,7 @@ export const test: Test = async ({ Command, FileSystem, Git, Settings, Workspace
       uri: `${tmpDir}/${unstagedFile}`,
     },
   ])
+  await Workspace.setUri(tmpDir)
   await Git.init()
   await Git.setConfig('user.name', 'Test User')
   await Git.setConfig('user.email', 'test@example.com')

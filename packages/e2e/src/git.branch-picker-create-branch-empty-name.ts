@@ -46,7 +46,7 @@ export const test: Test = async ({ Command, expect, FileSystem, Locator, QuickPi
   await QuickPick.selectItem('Create new branch...', { waitUntil: 'none' })
   const input = Locator('input[name="QuickPickInput"][placeholder="Branch name"]')
   await waitFor(() => expect(input).toBeFocused())
-  await Command.execute('QuickPick.selectCurrentIndex')
+  await QuickPick.selectCurrentIndex()
   await branchPickerPromise
 
   // assert

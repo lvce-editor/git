@@ -6,8 +6,8 @@ export const test: Test = async ({ FileSystem, Git, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir({ scheme: 'file' })
   const repositoryDir = `${tmpDir}/repository`
 
-  await Workspace.setUri(tmpDir)
   await FileSystem.mkdir(repositoryDir)
+  await Workspace.setUri(tmpDir)
 
   await Git.init({
     initialBranch: 'trunk',

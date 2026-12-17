@@ -7,13 +7,13 @@ export const test: Test = async ({ Command, FileSystem, Git, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir({ scheme: 'file' })
   const fileNames = ['alpha.txt', 'beta.txt']
 
-  await Workspace.setUri(tmpDir)
   await FileSystem.setFiles(
     fileNames.map((fileName) => ({
       content: `${fileName} content`,
       uri: `${tmpDir}/${fileName}`,
     })),
   )
+  await Workspace.setUri(tmpDir)
   await Git.init()
 
   // act

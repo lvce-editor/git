@@ -48,7 +48,7 @@ export const test: Test = async ({ Command, expect, FileSystem, Locator, QuickPi
   const input = Locator('input[name="QuickPickInput"][placeholder="Branch name"]')
   await waitFor(() => expect(input).toBeVisible())
   await QuickPick.setValue(branchName)
-  await Command.execute('QuickPick.selectCurrentIndex')
+  await QuickPick.selectCurrentIndex()
   const featureItem = Locator('#QuickPick .QuickPickItem').nth(0)
   await waitFor(() => expect(featureItem).toBeVisible())
   await QuickPick.selectItem('feature')

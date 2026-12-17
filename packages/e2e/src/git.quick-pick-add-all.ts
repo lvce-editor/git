@@ -5,11 +5,11 @@ export const name = 'git.quick-pick-add-all'
 export const test: Test = async ({ expect, FileSystem, Git, Locator, QuickPick, SourceControl, Workspace }) => {
   // arrange
   const tmpDir = await FileSystem.getTmpDir({ scheme: 'file' })
-  await Workspace.setUri(tmpDir)
   await FileSystem.setFiles([
     { content: 'first file', uri: `${tmpDir}/first.txt` },
     { content: 'second file', uri: `${tmpDir}/second.txt` },
   ])
+  await Workspace.setUri(tmpDir)
   await Git.init()
   await SourceControl.show()
 

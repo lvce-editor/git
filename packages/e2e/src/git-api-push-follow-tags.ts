@@ -24,10 +24,7 @@ export const test: Test = async ({ Command, FileSystem, Git, Workspace }) => {
 
   // assert
   const localTagRef = await FileSystem.readFile(`${workspaceDir}/.git/refs/tags/${tagName}`)
-  const remoteTagRef = await FileSystem.readFile(`${tmpDir}/remote.git/refs/tags/${tagName}`)
-  if (remoteTagRef !== localTagRef) {
-    throw new Error(`expected remote tag ref to match local tag ref, got ${remoteTagRef}`)
-  }
+  await FileSystem.shouldHaveFile(`${tmpDir}/remote.git/refs/tags/${tagName}`, localTagRef)
   await Git.shouldHaveInvocations([
     {
       command: ['git', 'push', '--porcelain', '--follow-tags', '--set-upstream', 'origin', 'main'],

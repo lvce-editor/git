@@ -46,13 +46,13 @@ export const test: Test = async ({ Command, Dialog, expect, FileSystem, Locator,
   const input = Locator('input[name="QuickPickInput"][placeholder="Branch name"]')
   await waitFor(() => expect(input).toBeFocused())
   await QuickPick.setValue('main')
-  await Command.execute('QuickPick.selectCurrentIndex')
+  await QuickPick.selectCurrentIndex()
   await expect(input).toHaveValue('')
   await expect(input).toBeFocused()
   await FileSystem.shouldHaveFile(`${workspaceDir}/.git/HEAD`, 'ref: refs/heads/main\n')
   const branchName = 'new/from-picker'
   await QuickPick.setValue(branchName)
-  await Command.execute('QuickPick.selectCurrentIndex')
+  await QuickPick.selectCurrentIndex()
   await branchPickerPromise
 
   // assert

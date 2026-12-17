@@ -50,16 +50,13 @@ export const test: Test = async ({ Command, expect, FileSystem, Git, Locator, Qu
   await expect(input).toBeFocused()
   const quickPickItems = Locator('#QuickPick:has(input[placeholder="Branch name"]) .QuickPickItem:not(.QuickPickStatus)')
   await expect(quickPickItems).toHaveCount(0)
-  await Command.execute('QuickPick.selectCurrentIndex')
+  await QuickPick.selectCurrentIndex()
   await expect(input).toBeHidden()
 
   // assert
   const mainRef = await FileSystem.readFile(`${workspaceDir}/.git/refs/heads/main`)
   await waitFor(async () => {
-    const branchRef = await FileSystem.readFile(`${workspaceDir}/.git/refs/heads/${branchName}`)
-    if (branchRef !== mainRef) {
-      throw new Error(`Expected ${branchName} to point to ${mainRef}, got ${branchRef}`)
-    }
+    await FileSystem.shouldHaveFile(`${workspaceDir}/.git/refs/heads/${branchName}`, mainRef)
   })
   await Git.shouldHaveInvocations([
     {

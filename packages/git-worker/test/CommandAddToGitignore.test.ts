@@ -44,7 +44,9 @@ test('creates an anchored literal pattern that Git recognizes', async () => {
   await commandAddToGitignore(file)
   const result = await exec('git', ['check-ignore', '--no-index', '--', file], { cwd: state.directory })
   expect(result.stdout.trim()).toBe(file)
-  await expect(exec('git', ['check-ignore', '--no-index', '--', 'nested/file 1xx.txt'], { cwd: state.directory })).rejects.toThrow()
+  await expect(exec('git', ['check-ignore', '--no-index', '--', 'nested/file 1xx.txt'], { cwd: state.directory })).rejects.toThrow(
+    'Command failed: git check-ignore',
+  )
 })
 
 test('preserves existing rules and adds a missing newline without duplicates', async () => {

@@ -8,8 +8,8 @@ export const test: Test = async ({ Command, expect, Extension, FileSystem, Git, 
   await Workspace.setUri(tmpDir)
   await Command.execute('ExtensionHost.executeCommand', 'git.loadFixture', import.meta.resolve('../fixtures/git-api-push'))
   const workspaceDir = `${tmpDir}/workspace`
-  await Workspace.setUri(workspaceDir)
   await FileSystem.writeFile(`${workspaceDir}/new-file.txt`, 'protected commit')
+  await Workspace.setUri(workspaceDir)
   await Git.stage('new-file.txt')
   await Command.execute('ExtensionHost.executeCommand', 'test.configureBranchDialog', 2)
   const mainRef = await FileSystem.readFile(`${workspaceDir}/.git/refs/heads/main`)

@@ -8,8 +8,8 @@ export const test: Test = async ({ Command, expect, FileSystem, Git, KeyBoard, L
   await Settings.update({ 'git.branchProtection': false })
   // arrange
   const tmpDir = await FileSystem.getTmpDir({ scheme: 'file' })
-  await Workspace.setUri(tmpDir)
   await FileSystem.writeFile(`${tmpDir}/file`, 'content')
+  await Workspace.setUri(tmpDir)
   await Git.init()
   await Git.setConfig('user.name', 'Test User')
   await Git.setConfig('user.email', 'test@example.com')

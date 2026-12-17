@@ -8,12 +8,12 @@ export const test: Test = async ({ Command, FileSystem, Git, Settings, Workspace
   const workspaceDir = `${tmpDir}/workspace`
   await Workspace.setUri(tmpDir)
   await Command.execute('ExtensionHost.executeCommand', 'git.loadFixture', import.meta.resolve('../fixtures/git-api-branch'))
-  await Workspace.setUri(workspaceDir)
-  const previousHead = await FileSystem.readFile(`${workspaceDir}/.git/refs/heads/main`)
   await FileSystem.setFiles([
     { content: 'one', uri: `${workspaceDir}/one.txt` },
     { content: 'two', uri: `${workspaceDir}/two.txt` },
   ])
+  await Workspace.setUri(workspaceDir)
+  const previousHead = await FileSystem.readFile(`${workspaceDir}/.git/refs/heads/main`)
   await Git.addAll()
   await Git.commit('add two files')
 
