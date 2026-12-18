@@ -36,10 +36,12 @@ export const exec = async (command, args, options) => {
   Assert.object(options)
   const actualOptions = getActualOptions(options)
   const { stdout, stderr, exitCode } = await execa(command, args, actualOptions)
-  const maxSize = 500_000
+  // stdout is returned in full: silently truncating file contents (e.g. `git show HEAD:file`)
+  // produces a wrong document. execa still rejects with an explicit error past its maxBuffer.
+  const maxStderrSize = 500_000
   return {
-    stdout: truncate(stdout, maxSize),
-    stderr: truncate(stderr, maxSize),
+    stdout,
+    stderr: truncate(stderr, maxStderrSize),
     exitCode,
   }
 }

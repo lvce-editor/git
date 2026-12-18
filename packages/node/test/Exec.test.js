@@ -52,3 +52,22 @@ test('other commands still strip the final newline by default', async () => {
     await rm(cwd, { recursive: true, force: true })
   }
 })
+
+test('git show returns the complete content of a file larger than 500,000 characters', async () => {
+  const cwd = await createRepository()
+  try {
+    const lines = Array.from({ length: 7000 }, (_, index) => `line-${index}-${'x'.repeat(88)}`)
+    const lastLine = lines.at(-1)
+    const content = lines.join('\n')
+    strictEqual(content.length > 500_000, true)
+    await writeFile(join(cwd, 'big.txt'), content)
+    await exec('git', ['add', 'big.txt'], { cwd })
+    await exec('git', ['commit', '--quiet', '-m', 'big'], { cwd })
+    const result = await exec('git', ['show', 'HEAD:big.txt'], { cwd, stripFinalNewline: false })
+    strictEqual(result.stdout.length, content.length)
+    strictEqual(result.stdout.endsWith(lastLine), true)
+    strictEqual(result.stdout, content)
+  } finally {
+    await rm(cwd, { recursive: true, force: true })
+  }
+})
