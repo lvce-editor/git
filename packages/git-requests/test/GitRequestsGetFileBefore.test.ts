@@ -19,7 +19,14 @@ test('getFileBefore returns tracked file contents', async () => {
     cwd: '/repo',
     gitPath: '/usr/bin/git',
     name: 'getFileBefore',
+    stripFinalNewline: false,
   })
+})
+
+test.each(['line 1\nline 2\n', 'line 1\nline 2', '\n', ''])('getFileBefore preserves the final newline state: %j', async (stdout) => {
+  const exec: GitExec = jest.fn(async () => ({ stderr: '', stdout }))
+
+  await expect(createRequest(exec)).resolves.toBe(stdout)
 })
 
 test.each([

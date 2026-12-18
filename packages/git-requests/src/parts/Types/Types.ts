@@ -4,6 +4,7 @@ export type GitExecOptions = {
   readonly gitPath: string
   readonly name: string
   readonly input?: string
+  readonly stripFinalNewline?: boolean
   readonly throwError?: boolean
 }
 

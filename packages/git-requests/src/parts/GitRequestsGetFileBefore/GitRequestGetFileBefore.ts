@@ -17,6 +17,8 @@ export const getFileBefore = async ({
       cwd: repositoryPath,
       gitPath,
       name: 'getFileBefore',
+      // File contents must be exact: keep the final newline of the HEAD version.
+      stripFinalNewline: false,
     })
     return gitResult.stdout
   } catch (error) {
