@@ -22,6 +22,7 @@ const MUTATING_COMMANDS = new Set([
   'remove',
   'stage',
   'stageAll',
+  'stageRanges',
   'stash',
   'sync',
   'undoLastCommit',
