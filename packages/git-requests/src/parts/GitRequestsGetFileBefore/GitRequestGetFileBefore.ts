@@ -17,10 +17,13 @@ export const getFileBefore = async ({
       cwd: repositoryPath,
       gitPath,
       name: 'getFileBefore',
+      // File contents must be exact: keep the final newline of the HEAD version.
+      stripFinalNewline: false,
     })
     return gitResult.stdout
   } catch (error) {
-    const stderr = (error as GitErrorLike | undefined)?.stderr
+    // stderr keeps its final newline too because stripFinalNewline is disabled.
+    const stderr = (error as GitErrorLike | undefined)?.stderr?.trimEnd()
     if (
       stderr === `fatal: invalid object name 'HEAD'.` ||
       /^fatal: path '.+' (?:exists on disk, but not|does not exist) in 'HEAD'\.?$/.test(stderr ?? '')

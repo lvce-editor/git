@@ -10,6 +10,7 @@ type ExecArgs = {
   gitPath: string
   input?: string
   name?: string
+  stripFinalNewline?: boolean
   throwError?: boolean
 }
 
@@ -19,6 +20,7 @@ export const exec = async ({
   gitPath,
   input,
   name,
+  stripFinalNewline,
   throwError = true,
 }: Readonly<ExecArgs>): Promise<{ exitCode: number; name?: string; stderr: string; stdout: string }> => {
   if (typeof gitPath !== 'string') {
@@ -33,6 +35,7 @@ export const exec = async ({
     env,
     input,
     reject: false,
+    ...(stripFinalNewline !== undefined && { stripFinalNewline }),
   }
   GitInvocations.add(cwd, args)
   const { exitCode, stderr, stdout } = await Exec.exec(gitPath, args, options)
