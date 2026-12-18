@@ -17,6 +17,7 @@ const withWorktree =
 
 export const add = withFile(requests.add)
 export const stage = withFile(requests.stage)
+export const stageRanges = withFile(requests.stageRanges)
 export const unstage = withFile(requests.unstage)
 export const discard = withFile(requests.discard)
 

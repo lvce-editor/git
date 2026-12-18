@@ -58,6 +58,7 @@
     "onCommand:git.unstage",
     "onCommand:git.stageAll",
     "onCommand:git.stageAllMergeChanges",
+    "onCommand:git.stageRanges",
     "onCommand:git.unstageAll",
     "onCommand:git.cleanAll",
     "onCommand:git.discard",
@@ -266,6 +267,10 @@
     {
       "id": "git.stageAllMergeChanges",
       "label": "Git: Stage All Merge Changes"
+    },
+    {
+      "id": "git.stageRanges",
+      "label": "Git: Stage Ranges"
     },
     {
       "id": "git.unstash",
