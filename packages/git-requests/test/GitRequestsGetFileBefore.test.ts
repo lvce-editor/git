@@ -34,6 +34,8 @@ test.each([
   `fatal: path 'file.txt' does not exist in 'HEAD'.`,
   `fatal: path 'file.txt' exists on disk, but not in 'HEAD'`,
   `fatal: path 'file.txt' does not exist in 'HEAD'`,
+  `fatal: path 'file.txt' exists on disk, but not in 'HEAD'\n`,
+  `fatal: path 'file.txt' does not exist in 'HEAD'\n`,
 ])('getFileBefore returns empty contents when the path is absent from HEAD: %s', async (stderr) => {
   const exec: GitExec = jest.fn(async () => {
     throw Object.assign(new Error(stderr), { stderr })
@@ -48,20 +50,22 @@ test.each([
   }
 })
 
-test('getFileBefore returns empty contents when HEAD is missing', async () => {
-  const stderr = `fatal: invalid object name 'HEAD'.`
-  const exec: GitExec = jest.fn(async () => {
-    throw Object.assign(new Error(stderr), { stderr })
-  })
-  const errorSpy = jest.spyOn(console, 'error').mockImplementation(() => {})
+test.each([`fatal: invalid object name 'HEAD'.`, `fatal: invalid object name 'HEAD'.\n`])(
+  'getFileBefore returns empty contents when HEAD is missing: %j',
+  async (stderr) => {
+    const exec: GitExec = jest.fn(async () => {
+      throw Object.assign(new Error(stderr), { stderr })
+    })
+    const errorSpy = jest.spyOn(console, 'error').mockImplementation(() => {})
 
-  try {
-    await expect(createRequest(exec)).resolves.toBe('')
-    expect(errorSpy).not.toHaveBeenCalled()
-  } finally {
-    errorSpy.mockRestore()
-  }
-})
+    try {
+      await expect(createRequest(exec)).resolves.toBe('')
+      expect(errorSpy).not.toHaveBeenCalled()
+    } finally {
+      errorSpy.mockRestore()
+    }
+  },
+)
 
 test('getFileBefore logs unrelated Git errors', async () => {
   const error = Object.assign(new Error('fatal: unable to read tree'), { stderr: 'fatal: unable to read tree' })
