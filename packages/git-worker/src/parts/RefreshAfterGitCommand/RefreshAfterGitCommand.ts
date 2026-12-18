@@ -19,6 +19,7 @@ const MUTATING_COMMANDS = new Set([
   'pull',
   'pullAndRebase',
   'push',
+  'remove',
   'stage',
   'stageAll',
   'stash',
