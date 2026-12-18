@@ -101,6 +101,11 @@ export const confirmPrompt = async (message, options?: { readonly confirmMessage
   return confirm(message)
 }
 
+// Shows a message box in the workbench and resolves to the index of the chosen button.
+export const showMessageBox = (options: Readonly<Record<string, unknown>>): Promise<unknown> => {
+  return executeCommand('Dialog.showMessageBox', options)
+}
+
 export const handleWorkspaceRefresh = async (changes?: {
   readonly changed?: readonly string[]
   readonly deleted?: readonly string[]

@@ -11,6 +11,7 @@ export const commandMap = {
   [ExtensionCommandType.ConfigGetGitPaths]: Config.getGitPaths,
   [ExtensionCommandType.ConfigConfirmDiscard]: Config.confirmDiscard,
   [ExtensionCommandType.ConfirmPrompt]: Config.confirmPrompt,
+  [ExtensionCommandType.DialogShowMessageBox]: Config.showMessageBox,
   [ExtensionCommandType.ConfigShowErrorMessage]: Config.showErrorMessage,
   ['Config.getWorkspaceUri']: Config.getWorkspaceUri,
   ['Config.getDefaultCloneLocation']: Config.getDefaultCloneLocation,

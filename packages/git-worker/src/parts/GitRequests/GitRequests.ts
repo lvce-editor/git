@@ -42,6 +42,10 @@ export const stageRootRelative = async (args: Parameters<typeof requests.stage>[
   return requests.stage({ ...args, file: await getStatusFile(args) })
 }
 
+export const removeRootRelative = async (args: Parameters<typeof requests.removeFile>[0]): ReturnType<typeof requests.removeFile> => {
+  return requests.removeFile({ ...args, file: await getStatusFile(args) })
+}
+
 export const unstageRootRelative = async (args: Parameters<typeof requests.unstage>[0]): ReturnType<typeof requests.unstage> => {
   return requests.unstage({ ...args, file: await getStatusFile(args) })
 }
