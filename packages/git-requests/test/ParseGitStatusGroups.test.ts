@@ -8,7 +8,7 @@ test('parseGitStatusGroups - both added', () => {
       status: FileStateType.BothAdded,
     },
   ]
-  expect(ParseGitStatusGroups.parseGitStatusGroups(files)).toEqual({
+  expect(ParseGitStatusGroups.parseGitStatusGroups(files)).toStrictEqual({
     indexGroup: [],
     mergeGroup: [
       {
@@ -36,7 +36,7 @@ test('parseGitStatusGroups - both deleted', () => {
       status: FileStateType.AddedByUs,
     },
   ]
-  expect(ParseGitStatusGroups.parseGitStatusGroups(files)).toEqual({
+  expect(ParseGitStatusGroups.parseGitStatusGroups(files)).toStrictEqual({
     indexGroup: [],
     mergeGroup: [
       {

@@ -12,12 +12,12 @@ test('notifies start and completion while exposing current progress', async () =
   const result = progress.run(() => operation.promise)
   await Promise.resolve()
   expect(progress.getProgress()).toBe(true)
-  expect(states).toEqual([true])
+  expect(states).toStrictEqual([true])
   operation.resolve()
   await result
   await Promise.resolve()
   expect(progress.getProgress()).toBe(false)
-  expect(states).toEqual([true, false])
+  expect(states).toStrictEqual([true, false])
 })
 
 test('overlapping operations stay busy until the last one completes', async () => {
@@ -51,7 +51,7 @@ test('failure cleans up progress and preserves the operation error', async () =>
   ).rejects.toBe(error)
   await Promise.resolve()
   expect(progress.getProgress()).toBe(false)
-  expect(states).toEqual([true, false])
+  expect(states).toStrictEqual([true, false])
 })
 
 test('failed or pending notifications do not block operations', async () => {

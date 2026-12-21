@@ -19,7 +19,7 @@ test('branch', async (): Promise<void> => {
     name: 'feature/test',
   })
 
-  expect(calls).toEqual([
+  expect(calls).toStrictEqual([
     {
       args: ['branch', 'feature/test'],
       cwd: '/test/test-folder',
@@ -68,7 +68,7 @@ test('branch from a start point', async (): Promise<void> => {
     startPoint: 'origin/main',
   })
 
-  expect(calls).toEqual([
+  expect(calls).toStrictEqual([
     {
       args: ['branch', 'feature/test', 'origin/main'],
       cwd: '/test/test-folder',

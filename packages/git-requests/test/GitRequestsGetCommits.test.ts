@@ -14,7 +14,7 @@ test('getCommits', async (): Promise<void> => {
       exec,
       gitPath: '',
     }),
-  ).toEqual([
+  ).toStrictEqual([
     {
       hash: '903f9903f4f14e0d7ec1a389b9da617848e7f609',
       message: 'First commit',

@@ -5,5 +5,5 @@ import { expect, test } from '@jest/globals'
 import * as ExtensionHostCommandGitCreateWorktree from '../src/parts/ExtensionHostCommand/ExtensionHostCommandGitCreateWorktree.js'
 
 test('id', () => {
-  expect(ExtensionHostCommandGitCreateWorktree.id).toEqual(expect.any(String))
+  expect(ExtensionHostCommandGitCreateWorktree.id).toStrictEqual(expect.any(String))
 })

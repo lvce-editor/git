@@ -17,11 +17,11 @@ test('queues a commit requested while another commit is finishing', async () => 
   })
   await firstCommitStarted.promise
 
-  expect(started).toEqual(['first'])
+  expect(started).toStrictEqual(['first'])
   firstCommitFinished.resolve()
   await Promise.all([first, second])
 
-  expect(started).toEqual(['first', 'second'])
+  expect(started).toStrictEqual(['first', 'second'])
 })
 
 test('continues after a failed commit', async () => {
@@ -37,5 +37,5 @@ test('continues after a failed commit', async () => {
 
   await expect(first).rejects.toThrow('failed')
   await second
-  expect(started).toEqual(['first', 'second'])
+  expect(started).toStrictEqual(['first', 'second'])
 })

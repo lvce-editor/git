@@ -7,7 +7,7 @@ import * as GitWorker from '../src/parts/GitWorker/GitWorker.js'
 import * as StatusBarSync from '../src/parts/StatusBarSync/StatusBarSync.js'
 
 test('id', () => {
-  expect(ExtensionHostCommandGitPull.id).toEqual(expect.any(String))
+  expect(ExtensionHostCommandGitPull.id).toStrictEqual(expect.any(String))
 })
 
 test('execute', async () => {

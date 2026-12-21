@@ -24,7 +24,7 @@ test('undoLastCommit - uses soft reset by default', async (): Promise<void> => {
   })
 
   expect(calls).toHaveLength(1)
-  expect(calls[0]).toEqual({
+  expect(calls[0]).toStrictEqual({
     args: ['reset', '--soft', 'HEAD~1'],
     cwd: '/test/test-folder',
     gitPath: '',
@@ -48,19 +48,19 @@ test('undoLastCommit - falls back for initial commit', async (): Promise<void> =
     gitPath: '',
   })
 
-  expect(calls[0]).toEqual({
+  expect(calls[0]).toStrictEqual({
     args: ['reset', '--soft', 'HEAD~1'],
     cwd: '/test/test-folder',
     gitPath: '',
     name: 'undoLastCommit/default',
   })
-  expect(calls[1]).toEqual({
+  expect(calls[1]).toStrictEqual({
     args: ['update-ref', '-d', 'HEAD'],
     cwd: '/test/test-folder',
     gitPath: '',
     name: 'undoLastCommit/fallback',
   })
-  expect(calls[2]).toEqual({
+  expect(calls[2]).toStrictEqual({
     args: ['restore', '--staged', '.'],
     cwd: '/test/test-folder',
     gitPath: '',

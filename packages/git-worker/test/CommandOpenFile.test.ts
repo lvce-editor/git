@@ -31,15 +31,15 @@ test.each([
 ])('opens relative file in workspace %s', async (workspaceFolder, file, expected) => {
   state.workspaceFolder = workspaceFolder
   await commandOpenFile(file)
-  expect(state.invocations).toEqual([['Main.openUri', expected]])
+  expect(state.invocations).toStrictEqual([['Main.openUri', expected]])
 })
 
 test('opens absolute uri unchanged', async () => {
   await commandOpenFile('file:///test/workspace/conflict.txt')
-  expect(state.invocations).toEqual([['Main.openUri', 'file:///test/workspace/conflict.txt']])
+  expect(state.invocations).toStrictEqual([['Main.openUri', 'file:///test/workspace/conflict.txt']])
 })
 
 test('throws when no workspace folder is open', async () => {
   await expect(commandOpenFile('conflict.txt')).rejects.toThrow('no workspace folder is open')
-  expect(state.invocations).toEqual([])
+  expect(state.invocations).toStrictEqual([])
 })

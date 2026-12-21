@@ -37,7 +37,7 @@ export const test: Test = async ({
   await expect(input).toBeFocused()
   await QuickPick.setValue('feature/protected-commit')
   await expect(input).toHaveValue('feature/protected-commit')
-  await KeyBoard.press('Enter')
+  await QuickPick.selectCurrentIndex()
   await expect(input).toBeHidden()
   await committing
   const invocations = (await Command.execute('ExtensionHost.executeCommand', 'git.getInvocations')) as readonly {

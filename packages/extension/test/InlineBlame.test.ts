@@ -25,7 +25,7 @@ filename file.txt
   })
   const provideInlineBlame = createProvideInlineBlame({ execute, getInlineBlameEnabled, getWorkspaceFolder })
 
-  await expect(provideInlineBlame({ uri: 'file:///workspace/file.txt' }, 1)).resolves.toEqual({
+  await expect(provideInlineBlame({ uri: 'file:///workspace/file.txt' }, 1)).resolves.toStrictEqual({
     text: 'Test User, 2026-08-18 • Initial commit',
   })
   expect(execute).toHaveBeenCalledWith('git', ['blame', '--line-porcelain', '-L', '2,2', '--', 'file.txt'], {

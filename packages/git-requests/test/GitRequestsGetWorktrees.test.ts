@@ -14,7 +14,7 @@ test('getWorktrees - returns worktree paths', async (): Promise<void> => {
       exec,
       gitPath: '/test/git',
     }),
-  ).resolves.toEqual(['/test/workspace', '/test/feature worktree'])
+  ).resolves.toStrictEqual(['/test/workspace', '/test/feature worktree'])
   expect(exec).toHaveBeenCalledWith({
     args: ['worktree', 'list', '--porcelain', '-z'],
     cwd: '/test/workspace',

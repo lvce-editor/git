@@ -4,7 +4,7 @@ import { getWorkspaceUris, toGitPath, toRelativePath, toRemoteUri, toWorkspaceUr
 test.each(['file:///home/me/project', '/home/me/project', 'file:///C:/project', 'memfs://project'])(
   'local workspace URIs remain identical: %s',
   (workspaceUri) => {
-    expect(getWorkspaceUris(workspaceUri)).toEqual({ remoteWorkspaceUri: workspaceUri, workspaceUri })
+    expect(getWorkspaceUris(workspaceUri)).toStrictEqual({ remoteWorkspaceUri: workspaceUri, workspaceUri })
   },
 )
 

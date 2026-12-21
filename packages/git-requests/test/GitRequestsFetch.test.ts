@@ -21,7 +21,7 @@ test('fetch - invokes git fetch --all', async (): Promise<void> => {
     exec,
     gitPath: '/usr/bin/git',
   })
-  expect(calls).toEqual([
+  expect(calls).toStrictEqual([
     {
       args: ['fetch', '--all'],
       cwd: '/test/test-folder',
@@ -55,7 +55,7 @@ test('fetchPrune - invokes git fetch --all --prune', async (): Promise<void> => 
     exec,
     gitPath: '/usr/bin/git',
   })
-  expect(calls).toEqual([
+  expect(calls).toStrictEqual([
     {
       args: ['fetch', '--all', '--prune'],
       cwd: '/test/test-folder',

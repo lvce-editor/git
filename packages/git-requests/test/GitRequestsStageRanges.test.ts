@@ -15,8 +15,8 @@ index 71ac1b5..50bec89 100644
 
 test('parseDiff - drops the index line and splits hunks', (): void => {
   const { header, hunks } = GitRequestsStageRanges.parseDiff(twoHunkDiff)
-  expect(header).toEqual(['diff --git a/file.txt b/file.txt', '--- a/file.txt', '+++ b/file.txt'])
-  expect(hunks).toEqual([
+  expect(header).toStrictEqual(['diff --git a/file.txt b/file.txt', '--- a/file.txt', '+++ b/file.txt'])
+  expect(hunks).toStrictEqual([
     { lines: ['-b', '+B'], newCount: 1, newStart: 2, oldCount: 1, oldStart: 2 },
     { lines: ['-g', '+G'], newCount: 1, newStart: 7, oldCount: 1, oldStart: 7 },
   ])
@@ -30,15 +30,15 @@ test('parseDiff - keeps the no newline marker with its hunk', (): void => {
 +new
 \\ No newline at end of file
 `)
-  expect(hunks).toEqual([{ lines: ['+new', '\\ No newline at end of file'], newCount: 1, newStart: 9, oldCount: 0, oldStart: 8 }])
+  expect(hunks).toStrictEqual([{ lines: ['+new', '\\ No newline at end of file'], newCount: 1, newStart: 9, oldCount: 0, oldStart: 8 }])
 })
 
 test('selectHunks - selects hunks overlapping a range', (): void => {
   const { hunks } = GitRequestsStageRanges.parseDiff(twoHunkDiff)
-  expect(GitRequestsStageRanges.selectHunks(hunks, [{ end: 2, start: 1 }])).toEqual([hunks[0]])
-  expect(GitRequestsStageRanges.selectHunks(hunks, [{ end: 7, start: 6 }])).toEqual([hunks[1]])
-  expect(GitRequestsStageRanges.selectHunks(hunks, [{ end: 6, start: 2 }])).toEqual([])
-  expect(GitRequestsStageRanges.selectHunks(hunks, [{ end: 8, start: 0 }])).toEqual(hunks)
+  expect(GitRequestsStageRanges.selectHunks(hunks, [{ end: 2, start: 1 }])).toStrictEqual([hunks[0]])
+  expect(GitRequestsStageRanges.selectHunks(hunks, [{ end: 7, start: 6 }])).toStrictEqual([hunks[1]])
+  expect(GitRequestsStageRanges.selectHunks(hunks, [{ end: 6, start: 2 }])).toStrictEqual([])
+  expect(GitRequestsStageRanges.selectHunks(hunks, [{ end: 8, start: 0 }])).toStrictEqual(hunks)
 })
 
 test('selectHunks - a pure deletion belongs to the following line', (): void => {
@@ -48,9 +48,9 @@ test('selectHunks - a pure deletion belongs to the following line', (): void => 
 @@ -2 +1,0 @@ a
 -b
 `)
-  expect(GitRequestsStageRanges.selectHunks(hunks, [{ end: 1, start: 1 }])).toEqual(hunks)
-  expect(GitRequestsStageRanges.selectHunks(hunks, [{ end: 2, start: 1 }])).toEqual(hunks)
-  expect(GitRequestsStageRanges.selectHunks(hunks, [{ end: 1, start: 0 }])).toEqual([])
+  expect(GitRequestsStageRanges.selectHunks(hunks, [{ end: 1, start: 1 }])).toStrictEqual(hunks)
+  expect(GitRequestsStageRanges.selectHunks(hunks, [{ end: 2, start: 1 }])).toStrictEqual(hunks)
+  expect(GitRequestsStageRanges.selectHunks(hunks, [{ end: 1, start: 0 }])).toStrictEqual([])
 })
 
 test('createPatch - recomputes new starts for the selected hunks', (): void => {

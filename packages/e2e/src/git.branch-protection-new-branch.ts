@@ -2,7 +2,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'git.branch-protection-new-branch'
 
-export const test: Test = async ({ Command, expect, Extension, FileSystem, Git, KeyBoard, Locator, QuickPick, Workspace }) => {
+export const test: Test = async ({ Command, expect, Extension, FileSystem, Git, Locator, QuickPick, Workspace }) => {
   await Extension.addWebExtension(import.meta.resolve('../fixtures/branch-protection-dialog'))
   const tmpDir = await FileSystem.getTmpDir({ scheme: 'file' })
   await Workspace.setUri(tmpDir)
@@ -20,7 +20,7 @@ export const test: Test = async ({ Command, expect, Extension, FileSystem, Git, 
   await expect(input).toBeFocused()
   await QuickPick.setValue('feature/protected-commit')
   await expect(input).toHaveValue('feature/protected-commit')
-  await KeyBoard.press('Enter')
+  await QuickPick.selectCurrentIndex()
   await expect(input).toBeHidden()
   await committing
   const options = await Command.execute('ExtensionHost.executeCommand', 'test.getBranchDialogOptions')

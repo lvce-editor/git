@@ -27,7 +27,7 @@ test('getDefaultCommitMessage returns the first non-comment line from MERGE_MSG'
   await expect(GitRequestsGetDefaultCommitMessage.getDefaultCommitMessage({ ...context, exec })).resolves.toBe(
     "Merge remote-tracking branch 'origin/main' into feature",
   )
-  expect(calls[2]).toEqual({
+  expect(calls[2]).toStrictEqual({
     args: ['diff', '--no-index', '--no-ext-diff', '--no-color', '--unified=0', '--', '/dev/null', '.git/worktrees/feature/MERGE_MSG'],
     ...context,
     name: 'getDefaultCommitMessage',

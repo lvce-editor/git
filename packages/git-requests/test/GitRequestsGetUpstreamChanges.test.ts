@@ -22,7 +22,7 @@ test('getUpstreamChanges', async (): Promise<void> => {
       exec,
       gitPath: '/test/git',
     }),
-  ).resolves.toEqual({
+  ).resolves.toStrictEqual({
     incoming: 3,
     outgoing: 2,
     upstream: 'origin/main',

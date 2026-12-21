@@ -5,7 +5,7 @@ test('parseLines', () => {
   const stdout = ` M extensions/builtin.git/src/parts/GitRequestsGetModifiedFiles/GitRequestsGetModifiedFiles.js
  M packages/extension-host/src/parts/InternalCommand/InternalCommand.js`
   const lines = stdout.split('\n')
-  expect(ParseGitStatus.parseGitStatus(lines)).toEqual([
+  expect(ParseGitStatus.parseGitStatus(lines)).toStrictEqual([
     {
       file: 'extensions/builtin.git/src/parts/GitRequestsGetModifiedFiles/GitRequestsGetModifiedFiles.js',
       status: FileStateType.Modified,
@@ -22,7 +22,7 @@ test('parseLines - both deleted', () => {
 UA index2.js
 AU new-file.js`
   const lines = stdout.split('\n')
-  expect(ParseGitStatus.parseGitStatus(lines)).toEqual([
+  expect(ParseGitStatus.parseGitStatus(lines)).toStrictEqual([
     {
       file: 'index.js',
       status: FileStateType.BothDeleted,
@@ -42,7 +42,7 @@ test('parseLines - quoted paths', () => {
   const stdout = `UU "conflict one.txt"
 R  "old name.txt" -> "new name.txt"`
   const lines = stdout.split('\n')
-  expect(ParseGitStatus.parseGitStatus(lines)).toEqual([
+  expect(ParseGitStatus.parseGitStatus(lines)).toStrictEqual([
     {
       file: 'conflict one.txt',
       status: FileStateType.BothModified,
@@ -58,7 +58,7 @@ R  "old name.txt" -> "new name.txt"`
 test('parseLines - both added', () => {
   const stdout = `AA index.js`
   const lines = stdout.split('\n')
-  expect(ParseGitStatus.parseGitStatus(lines)).toEqual([
+  expect(ParseGitStatus.parseGitStatus(lines)).toStrictEqual([
     {
       file: 'index.js',
       status: FileStateType.BothAdded,
@@ -69,7 +69,7 @@ test('parseLines - both added', () => {
 test('parseLines - deleted by us', () => {
   const stdout = `DU index.js`
   const lines = stdout.split('\n')
-  expect(ParseGitStatus.parseGitStatus(lines)).toEqual([
+  expect(ParseGitStatus.parseGitStatus(lines)).toStrictEqual([
     {
       file: 'index.js',
       status: FileStateType.DeletedByUs,
@@ -80,7 +80,7 @@ test('parseLines - deleted by us', () => {
 test('parseLines - deleted by them', () => {
   const stdout = `UD index.js`
   const lines = stdout.split('\n')
-  expect(ParseGitStatus.parseGitStatus(lines)).toEqual([
+  expect(ParseGitStatus.parseGitStatus(lines)).toStrictEqual([
     {
       file: 'index.js',
       status: FileStateType.DeletedByThem,
@@ -91,7 +91,7 @@ test('parseLines - deleted by them', () => {
 test('parseLines - y - modified', () => {
   const stdout = ` M index.js`
   const lines = stdout.split('\n')
-  expect(ParseGitStatus.parseGitStatus(lines)).toEqual([
+  expect(ParseGitStatus.parseGitStatus(lines)).toStrictEqual([
     {
       file: 'index.js',
       status: FileStateType.Modified,
@@ -102,7 +102,7 @@ test('parseLines - y - modified', () => {
 test('parseLines - y - deleted', () => {
   const stdout = ` D index.js`
   const lines = stdout.split('\n')
-  expect(ParseGitStatus.parseGitStatus(lines)).toEqual([
+  expect(ParseGitStatus.parseGitStatus(lines)).toStrictEqual([
     {
       file: 'index.js',
       status: FileStateType.Deleted,
@@ -113,7 +113,7 @@ test('parseLines - y - deleted', () => {
 test('parseLines - y - added', () => {
   const stdout = ` A index.js`
   const lines = stdout.split('\n')
-  expect(ParseGitStatus.parseGitStatus(lines)).toEqual([
+  expect(ParseGitStatus.parseGitStatus(lines)).toStrictEqual([
     {
       file: 'index.js',
       status: FileStateType.IntentToAdd,
@@ -124,7 +124,7 @@ test('parseLines - y - added', () => {
 test('parseLines - y - renamed', () => {
   const stdout = ` R index.js`
   const lines = stdout.split('\n')
-  expect(ParseGitStatus.parseGitStatus(lines)).toEqual([
+  expect(ParseGitStatus.parseGitStatus(lines)).toStrictEqual([
     {
       file: 'index.js',
       status: FileStateType.IntentToRename,
@@ -135,7 +135,7 @@ test('parseLines - y - renamed', () => {
 test('parseLines - y - type changed', () => {
   const stdout = ` T index.js`
   const lines = stdout.split('\n')
-  expect(ParseGitStatus.parseGitStatus(lines)).toEqual([
+  expect(ParseGitStatus.parseGitStatus(lines)).toStrictEqual([
     {
       file: 'index.js',
       status: FileStateType.TypeChanged,
@@ -146,7 +146,7 @@ test('parseLines - y - type changed', () => {
 test('parseLines - x - deleted', () => {
   const stdout = `D  static/objects.json`
   const lines = stdout.split('\n')
-  expect(ParseGitStatus.parseGitStatus(lines)).toEqual([
+  expect(ParseGitStatus.parseGitStatus(lines)).toStrictEqual([
     {
       file: 'static/objects.json',
       status: FileStateType.IndexDeleted,
@@ -157,7 +157,7 @@ test('parseLines - x - deleted', () => {
 test('parseLines - r - staged and renamed', () => {
   const stdout = 'R  index.js -> index.ts'
   const lines = stdout.split('\n')
-  expect(ParseGitStatus.parseGitStatus(lines)).toEqual([
+  expect(ParseGitStatus.parseGitStatus(lines)).toStrictEqual([
     {
       file: 'index.ts',
       originalFile: 'index.js',
@@ -169,7 +169,7 @@ test('parseLines - r - staged and renamed', () => {
 test('parseLines - r - staged rename with working tree changes', () => {
   const stdout = 'RM renamed-before.ts -> renamed-after.ts'
   const lines = stdout.split('\n')
-  expect(ParseGitStatus.parseGitStatus(lines)).toEqual([
+  expect(ParseGitStatus.parseGitStatus(lines)).toStrictEqual([
     {
       file: 'renamed-after.ts',
       originalFile: 'renamed-before.ts',
@@ -185,7 +185,7 @@ test('parseLines - r - staged rename with working tree changes', () => {
 test('parseLines - r - staged rename deleted in the working tree', () => {
   const stdout = 'RD index.js -> index.ts'
   const lines = stdout.split('\n')
-  expect(ParseGitStatus.parseGitStatus(lines)).toEqual([
+  expect(ParseGitStatus.parseGitStatus(lines)).toStrictEqual([
     {
       file: 'index.ts',
       originalFile: 'index.js',
@@ -201,7 +201,7 @@ test('parseLines - r - staged rename deleted in the working tree', () => {
 test('parseLines - r - quoted paths containing the rename separator', () => {
   const stdout = 'R  "a -> b.txt" -> "c d.txt"'
   const lines = stdout.split('\n')
-  expect(ParseGitStatus.parseGitStatus(lines)).toEqual([
+  expect(ParseGitStatus.parseGitStatus(lines)).toStrictEqual([
     {
       file: 'c d.txt',
       originalFile: 'a -> b.txt',
@@ -213,7 +213,7 @@ test('parseLines - r - quoted paths containing the rename separator', () => {
 test('parseLines - r - quoted original path with an escaped quote', () => {
   const stdout = 'R  "a\\"b.txt" -> c.txt'
   const lines = stdout.split('\n')
-  expect(ParseGitStatus.parseGitStatus(lines)).toEqual([
+  expect(ParseGitStatus.parseGitStatus(lines)).toStrictEqual([
     {
       file: 'c.txt',
       originalFile: 'a"b.txt',
@@ -225,7 +225,7 @@ test('parseLines - r - quoted original path with an escaped quote', () => {
 test('parseLines - c - staged copy', () => {
   const stdout = 'CM index.js -> copy.js'
   const lines = stdout.split('\n')
-  expect(ParseGitStatus.parseGitStatus(lines)).toEqual([
+  expect(ParseGitStatus.parseGitStatus(lines)).toStrictEqual([
     {
       file: 'copy.js',
       originalFile: 'index.js',
@@ -242,7 +242,7 @@ test('parseLines - deleted and updated', () => {
   const stdout = ` D index.js
 ?? index.ts`
   const lines = stdout.split('\n')
-  expect(ParseGitStatus.parseGitStatus(lines)).toEqual([
+  expect(ParseGitStatus.parseGitStatus(lines)).toStrictEqual([
     {
       file: 'index.js',
       status: FileStateType.Deleted,

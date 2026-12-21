@@ -27,7 +27,7 @@ test('getModifiedFiles', async (): Promise<void> => {
       exec,
       gitPath: '',
     }),
-  ).toEqual({
+  ).toStrictEqual({
     count: 2,
     gitRoot: '',
     index: [
