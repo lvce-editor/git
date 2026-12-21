@@ -30,7 +30,8 @@ export const activate = async (): Promise<void> => {
   GitOutputChannel.initialize(createOutputChannel)
 
   for (const command of Object.values(ExtensionHostCommand)) {
-    registerCommand(command)
+    // Each command declares its own arguments; the registry passes them through unchanged.
+    registerCommand<readonly never[], unknown>(command)
   }
 
   registerSourceControlProvider(SourceControlProviderGit)
