@@ -49,6 +49,7 @@ R  "old name.txt" -> "new name.txt"`
     },
     {
       file: 'new name.txt',
+      originalFile: 'old name.txt',
       status: FileStateType.IndexRenamed,
     },
   ])
@@ -159,7 +160,80 @@ test('parseLines - r - staged and renamed', () => {
   expect(ParseGitStatus.parseGitStatus(lines)).toEqual([
     {
       file: 'index.ts',
+      originalFile: 'index.js',
       status: FileStateType.IndexRenamed,
+    },
+  ])
+})
+
+test('parseLines - r - staged rename with working tree changes', () => {
+  const stdout = 'RM renamed-before.ts -> renamed-after.ts'
+  const lines = stdout.split('\n')
+  expect(ParseGitStatus.parseGitStatus(lines)).toEqual([
+    {
+      file: 'renamed-after.ts',
+      originalFile: 'renamed-before.ts',
+      status: FileStateType.IndexRenamed,
+    },
+    {
+      file: 'renamed-after.ts',
+      status: FileStateType.Modified,
+    },
+  ])
+})
+
+test('parseLines - r - staged rename deleted in the working tree', () => {
+  const stdout = 'RD index.js -> index.ts'
+  const lines = stdout.split('\n')
+  expect(ParseGitStatus.parseGitStatus(lines)).toEqual([
+    {
+      file: 'index.ts',
+      originalFile: 'index.js',
+      status: FileStateType.IndexRenamed,
+    },
+    {
+      file: 'index.ts',
+      status: FileStateType.Deleted,
+    },
+  ])
+})
+
+test('parseLines - r - quoted paths containing the rename separator', () => {
+  const stdout = 'R  "a -> b.txt" -> "c d.txt"'
+  const lines = stdout.split('\n')
+  expect(ParseGitStatus.parseGitStatus(lines)).toEqual([
+    {
+      file: 'c d.txt',
+      originalFile: 'a -> b.txt',
+      status: FileStateType.IndexRenamed,
+    },
+  ])
+})
+
+test('parseLines - r - quoted original path with an escaped quote', () => {
+  const stdout = 'R  "a\\"b.txt" -> c.txt'
+  const lines = stdout.split('\n')
+  expect(ParseGitStatus.parseGitStatus(lines)).toEqual([
+    {
+      file: 'c.txt',
+      originalFile: 'a"b.txt',
+      status: FileStateType.IndexRenamed,
+    },
+  ])
+})
+
+test('parseLines - c - staged copy', () => {
+  const stdout = 'CM index.js -> copy.js'
+  const lines = stdout.split('\n')
+  expect(ParseGitStatus.parseGitStatus(lines)).toEqual([
+    {
+      file: 'copy.js',
+      originalFile: 'index.js',
+      status: FileStateType.IndexModified,
+    },
+    {
+      file: 'copy.js',
+      status: FileStateType.Modified,
     },
   ])
 })
