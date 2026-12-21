@@ -106,6 +106,8 @@ export type GitRef = {
 
 export type GitStatusFile = {
   readonly file: string
+  // The path before a rename or copy, for example `old.ts` in `R  old.ts -> new.ts`.
+  readonly originalFile?: string
   readonly status: number
 }
 
