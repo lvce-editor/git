@@ -127,7 +127,7 @@ test('execute runs remote operations one after another', async (): Promise<void>
   fetchFinished.resolve()
   await Promise.all([fetchPromise, pullPromise])
 
-  expect(events).toEqual(['fetch:start', 'fetch:end', 'pull:start'])
+  expect(events).toStrictEqual(['fetch:start', 'fetch:end', 'pull:start'])
 })
 
 test('execute runs a queued remote operation after the previous one fails', async (): Promise<void> => {

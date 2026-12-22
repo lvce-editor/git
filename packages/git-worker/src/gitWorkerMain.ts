@@ -7,4 +7,4 @@ const main = async (): Promise<void> => {
   globalThis.rpc = await WebWorkerRpcClient.create({ commandMap })
 }
 
-await main()
+main()

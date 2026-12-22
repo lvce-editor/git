@@ -5,5 +5,5 @@ import { expect, test } from '@jest/globals'
 import * as ExtensionHostCommandGitFetch from '../src/parts/ExtensionHostCommand/ExtensionHostCommandGitFetch.js'
 
 test('id', () => {
-  expect(ExtensionHostCommandGitFetch.id).toEqual(expect.any(String))
+  expect(ExtensionHostCommandGitFetch.id).toStrictEqual(expect.any(String))
 })

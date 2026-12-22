@@ -45,7 +45,7 @@ afterEach(async () => {
 })
 test('reads current branch, commit subject, push remote, and default branch', async () => {
   await run('symbolic-ref', 'refs/remotes/origin/HEAD', 'refs/remotes/origin/develop')
-  expect(await commandGetPullRequestDefaults()).toEqual({
+  expect(await commandGetPullRequestDefaults()).toStrictEqual({
     baseBranch: 'develop',
     headBranch: 'feature/pr',
     remoteUrl: 'git@github.com:owner/repo.git',

@@ -68,7 +68,7 @@ test('a current status bar refresh finishes after an older refresh', async () =>
   resolveStaleRefresh()
   await Promise.all([staleCheck, currentCheck])
 
-  expect(calls).toEqual(['checkout:/tmp/old', 'checkout:/tmp/current', 'sync:/tmp/current'])
+  expect(calls).toStrictEqual(['checkout:/tmp/old', 'checkout:/tmp/current', 'sync:/tmp/current'])
 })
 
 test('checks Git repositories over the remote SSH scheme', async () => {

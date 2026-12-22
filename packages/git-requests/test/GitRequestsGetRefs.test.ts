@@ -65,7 +65,7 @@ test('getRefs', async (): Promise<void> => {
     exec,
     gitPath: '',
   })
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       authorName: 'Test User',
       commit: '903f9903f4f14e0d7ec1a389b9da617848e7f609',
@@ -104,7 +104,7 @@ test('getRefs', async (): Promise<void> => {
       type: GitRefType.RemoteHead,
     },
   ])
-  expect(calls).toEqual([
+  expect(calls).toStrictEqual([
     [
       'for-each-ref',
       '--sort',
@@ -149,7 +149,7 @@ test('getRefs uses peeled commit metadata for annotated tags', async (): Promise
       exec,
       gitPath: '',
     }),
-  ).resolves.toEqual([
+  ).resolves.toStrictEqual([
     {
       authorName: 'Release Bot',
       commit: '2222222222222222222222222222222222222222',

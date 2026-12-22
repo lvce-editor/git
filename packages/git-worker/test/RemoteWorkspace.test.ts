@@ -39,7 +39,7 @@ beforeEach(() => {
 
 test('repository state retains both workspace URIs and discovers Git using the remote file URI', async () => {
   const repository = await getCurrent()
-  expect(repository).toEqual({ gitPath: 'git', gitVersion: '2.39.2', path: workspaceUri, remoteWorkspaceUri, workspaceUri })
+  expect(repository).toStrictEqual({ gitPath: 'git', gitVersion: '2.39.2', path: workspaceUri, remoteWorkspaceUri, workspaceUri })
   expect(GitStates.get(workspaceUri)).toMatchObject({ remoteWorkspaceUri, workspaceUri })
   expect(invoke).toHaveBeenCalledWith('Exec.exec', 'git', ['--version'], { cwd: remoteWorkspaceUri })
 })
@@ -87,7 +87,7 @@ test.each(['ignored%20%23%25.txt', 'ignored #%.txt'])('ignore decorations preser
     }
     return { exitCode: 0, stderr: '', stdout: ['.gitignore', '1', 'ignored*', '/home/me/project %/ignored #%.txt', ''].join(NUL) }
   })
-  await expect(getFileDecorations([uri])).resolves.toEqual([{ decoration: 'ignore', uri }])
+  await expect(getFileDecorations([uri])).resolves.toStrictEqual([{ decoration: 'ignore', uri }])
   expect(invoke).toHaveBeenLastCalledWith(
     'Exec.exec',
     'git',

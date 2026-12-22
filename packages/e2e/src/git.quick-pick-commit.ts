@@ -32,7 +32,7 @@ export const test: Test = async ({ Command, expect, FileSystem, Git, KeyBoard, L
   await QuickPick.selectItem('Git: Commit', { waitUntil: 'none' })
   await expect(input).toBeVisible()
   await QuickPick.setValue('Second feature commit')
-  await KeyBoard.press('Enter')
+  await QuickPick.selectCurrentIndex()
   await expect(input).toBeHidden()
   await expect(treeItems).toHaveCount(0)
   const commits = (await Command.execute('ExtensionHost.executeCommand', 'git.getCommits')) as readonly { readonly message: string }[]

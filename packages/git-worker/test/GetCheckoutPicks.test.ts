@@ -88,7 +88,7 @@ test('puts actions first, then local branches, remote branches, and tags ordered
     },
   ])
 
-  await expect(GetCheckoutPicks.getCheckoutPicks()).resolves.toEqual([
+  await expect(GetCheckoutPicks.getCheckoutPicks()).resolves.toStrictEqual([
     {
       description: '',
       icon: 'Add',
@@ -167,7 +167,7 @@ test('getBranchPicks excludes tags and orders local and remote branches', async 
     },
   ])
 
-  await expect(GetCheckoutPicks.getBranchPicks()).resolves.toEqual([
+  await expect(GetCheckoutPicks.getBranchPicks()).resolves.toStrictEqual([
     {
       description: '2 minutes ago • Feature Author • 23456789 • Local feature',
       icon: 'SourceControl',

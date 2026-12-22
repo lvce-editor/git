@@ -49,7 +49,7 @@ test('protection defaults on and committing anyway commits to main', async () =>
 test.each([1, undefined, -1])('cancel or dismiss (%s) never commits or syncs', async (choice) => {
   executeCommand.mockResolvedValue(choice)
   await commit('message', { postCommitCommand: 'sync' })
-  expect(invoke.mock.calls.map(([command]) => command)).toEqual(['Git.getCurrentBranch'])
+  expect(invoke.mock.calls.map(([command]) => command)).toStrictEqual(['Git.getCurrentBranch'])
   expect(setSpinning).not.toHaveBeenCalled()
 })
 
@@ -57,7 +57,7 @@ test('disabled protection does not query the branch or show a dialog', async () 
   getPreference.mockImplementation(async (key) => (key === 'git.branchProtection' ? false : undefined))
   await commit('message')
   expect(executeCommand).not.toHaveBeenCalled()
-  expect(invoke.mock.calls).toEqual([['Git.commit', { cwd: '/repo', message: 'message' }]])
+  expect(invoke.mock.calls).toStrictEqual([['Git.commit', { cwd: '/repo', message: 'message' }]])
 })
 
 test.each(['feature/test', '', 'main-feature'])('unprotected branch %s does not prompt', async (branch) => {
@@ -75,7 +75,7 @@ test.each(['push', 'sync'])('creates and checks out a branch before committing a
     placeholder: "Please provide a new branch name (Press 'Enter' to confirm or 'Escape' to cancel)",
     value: 'feature/',
   })
-  expect(invoke.mock.calls.slice(2)).toEqual([
+  expect(invoke.mock.calls.slice(2)).toStrictEqual([
     ['Git.checkout', { create: true, cwd: '/repo', ref: 'feature/test' }],
     ['Git.commit', { cwd: '/repo', message: 'message' }],
     ['Git.push', { cwd: '/repo', setUpstream: ['origin', 'feature/test'] }],
@@ -106,14 +106,14 @@ test.each(['push', 'sync'])('parallel push publishes the new branch while commit
   const mutations = (): unknown[] => invoke.mock.calls.filter(([command]) => command !== 'Git.isClean' && command !== 'Git.getCurrentBranch')
   const committing = commit('message', { all: true, postCommitCommand })
   await publishStarted.promise
-  expect(mutations()).toEqual([
+  expect(mutations()).toStrictEqual([
     ['Git.checkout', { create: true, cwd: '/repo', ref: 'feature/test' }],
     ['Git.addAllAndCommit', { cwd: '/repo', message: 'message', newBranch: 'feature/test', push: false }],
     ['Git.push', { cwd: '/repo', setUpstream: ['origin', 'feature/test'] }],
   ])
   commitDone.resolve()
   await committing
-  expect(mutations()).toEqual([
+  expect(mutations()).toStrictEqual([
     ['Git.checkout', { create: true, cwd: '/repo', ref: 'feature/test' }],
     ['Git.addAllAndCommit', { cwd: '/repo', message: 'message', newBranch: 'feature/test', push: false }],
     ['Git.push', { cwd: '/repo', setUpstream: ['origin', 'feature/test'] }],
@@ -134,7 +134,7 @@ test('parallel push is not used for commits to existing branches', async () => {
     return undefined
   })
   await commit('message', { all: true, postCommitCommand: 'sync' })
-  expect(invoke.mock.calls.map(([command]) => command)).toEqual([
+  expect(invoke.mock.calls.map(([command]) => command)).toStrictEqual([
     'Git.isClean',
     'Git.getCurrentBranch',
     'Git.getUpstreamChanges',
@@ -154,7 +154,7 @@ test.each(['Git.addAllAndCommit', 'Git.push'])('parallel push reports a failure 
     return command === 'Git.getCurrentBranch' ? 'main' : undefined
   })
   await expect(commit('message', { all: true, postCommitCommand: 'sync' })).rejects.toThrow(`${failure} failed`)
-  expect(invoke.mock.calls.map(([command]) => command).filter((command) => command === 'Git.push')).toEqual(['Git.push'])
+  expect(invoke.mock.calls.map(([command]) => command).filter((command) => command === 'Git.push')).toStrictEqual(['Git.push'])
   expect(setSpinning).toHaveBeenLastCalledWith(false)
 })
 
@@ -162,7 +162,7 @@ test('parallel push is disabled by default', async () => {
   executeCommand.mockResolvedValue(2)
   showQuickInput.mockResolvedValue('feature/test')
   await commit('message', { all: true, postCommitCommand: 'sync' })
-  expect(invoke.mock.calls.slice(-2)).toEqual([
+  expect(invoke.mock.calls.slice(-2)).toStrictEqual([
     ['Git.addAllAndCommit', { cwd: '/repo', message: 'message', newBranch: 'feature/test', push: false }],
     ['Git.push', { cwd: '/repo', setUpstream: ['origin', 'feature/test'] }],
   ])
@@ -171,7 +171,7 @@ test('parallel push is disabled by default', async () => {
 test('canceling branch input never creates a branch, commits, or pushes', async () => {
   executeCommand.mockResolvedValue(2)
   await commit('message', { postCommitCommand: 'push' })
-  expect(invoke.mock.calls.map(([command]) => command)).toEqual(['Git.getCurrentBranch'])
+  expect(invoke.mock.calls.map(([command]) => command)).toStrictEqual(['Git.getCurrentBranch'])
 })
 
 test.each(['Git.checkout', 'Git.commit'])('failure in %s prevents later mutations', async (failure) => {
@@ -191,13 +191,13 @@ test.each(['Git.checkout', 'Git.commit'])('failure in %s prevents later mutation
 test('aborts if the branch changed while the dialog was open', async () => {
   invoke.mockResolvedValueOnce('main').mockResolvedValueOnce('feature/other')
   await expect(commit('message')).rejects.toThrow('current branch changed')
-  expect(invoke.mock.calls.map(([command]) => command)).toEqual(['Git.getCurrentBranch', 'Git.getCurrentBranch'])
+  expect(invoke.mock.calls.map(([command]) => command)).toStrictEqual(['Git.getCurrentBranch', 'Git.getCurrentBranch'])
 })
 
 test('accept input stages changes and synchronizes after committing', async () => {
   getPreference.mockResolvedValue(false)
   await commit('message', { all: true, postCommitCommand: 'sync' })
-  expect(invoke.mock.calls).toEqual([
+  expect(invoke.mock.calls).toStrictEqual([
     ['Git.isClean', { cwd: '/repo' }],
     ['Git.getUpstreamChanges', { cwd: '/repo' }],
     ['Git.addAllAndCommit', { cwd: '/repo', message: 'message', newBranch: undefined, push: false }],
@@ -217,7 +217,7 @@ test('accept input commits locally when the branch has no upstream', async () =>
   })
   getPreference.mockResolvedValue(false)
   await commit('message', { all: true, postCommitCommand: 'sync' })
-  expect(invoke.mock.calls).toEqual([
+  expect(invoke.mock.calls).toStrictEqual([
     ['Git.isClean', { cwd: '/repo' }],
     ['Git.getUpstreamChanges', { cwd: '/repo' }],
     ['Git.addAllAndCommit', { cwd: '/repo', message: 'message', newBranch: undefined, push: true }],
@@ -236,12 +236,12 @@ test('manual commit and sync reports a missing upstream', async () => {
   })
   getPreference.mockResolvedValue(false)
   await expect(commit('message', { postCommitCommand: 'sync' })).rejects.toThrow('No upstream configured')
-  expect(invoke.mock.calls.map(([command]) => command)).toEqual(['Git.getUpstreamChanges'])
+  expect(invoke.mock.calls.map(([command]) => command)).toStrictEqual(['Git.getUpstreamChanges'])
 })
 
 test('syncs existing branches after committing', async () => {
   await commit('message', { postCommitCommand: 'sync' })
-  expect(invoke.mock.calls.slice(-2)).toEqual([
+  expect(invoke.mock.calls.slice(-2)).toStrictEqual([
     ['Git.commit', { cwd: '/repo', message: 'message' }],
     ['Git.sync', { cwd: '/repo' }],
   ])
@@ -267,7 +267,7 @@ test.each([undefined, -1, 1])('dismissing the empty commit prompt (%s) preserves
   executeCommand.mockResolvedValue(choice)
   await expect(commit('empty message', { all: true })).resolves.toBe(false)
   expect(executeCommand).toHaveBeenCalledWith('Notification.showWithOptions', 'info', 'There are no changes to commit', ['Create Empty Commit'])
-  expect(invoke.mock.calls.map(([command]) => command)).toEqual(['Git.isClean', 'Git.getCurrentBranch'])
+  expect(invoke.mock.calls.map(([command]) => command)).toStrictEqual(['Git.isClean', 'Git.getCurrentBranch'])
   expect(setSpinning).not.toHaveBeenCalled()
 })
 

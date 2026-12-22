@@ -5,5 +5,5 @@ import { expect, test } from '@jest/globals'
 import * as ExtensionHostCommandGitShowBranchPicker from '../src/parts/ExtensionHostCommand/ExtensionHostCommandGitShowBranchPicker.js'
 
 test('id', () => {
-  expect(ExtensionHostCommandGitShowBranchPicker.id).toEqual(expect.any(String))
+  expect(ExtensionHostCommandGitShowBranchPicker.id).toStrictEqual(expect.any(String))
 })

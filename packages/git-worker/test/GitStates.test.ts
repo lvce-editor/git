@@ -19,7 +19,7 @@ test('setGitState preserves existing repositories', () => {
     rawGitVersion: 'git version 2.40.0',
   })
 
-  expect(nextState.gitRepositories).toEqual([{ groups: [], uri: '/workspace' }])
+  expect(nextState.gitRepositories).toStrictEqual([{ groups: [], uri: '/workspace' }])
   expect(nextState).not.toBe(previousState)
   expect(previousState?.gitPath).toBe('git')
 })
@@ -37,11 +37,11 @@ test('setRepositoryGroups updates repository immutably', () => {
   const groups = [{ id: 'index', items: [{ file: 'a.txt' }], label: 'Staged Changes' }]
   const nextState = GitStates.setRepositoryGroups('app-1', '/workspace', groups)
 
-  expect(nextState?.gitRepositories[0]).toEqual({
+  expect(nextState?.gitRepositories[0]).toStrictEqual({
     groups,
     uri: '/workspace',
   })
   expect(nextState).not.toBe(previousState)
   expect(nextState?.gitRepositories[0]).not.toBe(previousRepository)
-  expect(previousRepository).toEqual({ groups: [], uri: '/workspace' })
+  expect(previousRepository).toStrictEqual({ groups: [], uri: '/workspace' })
 })

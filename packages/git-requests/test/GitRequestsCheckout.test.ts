@@ -52,5 +52,5 @@ test('checkout - tracks remote branch', async (): Promise<void> => {
     ref: 'origin/feature',
     track: true,
   })
-  expect(calls).toEqual([['checkout', '--track', 'origin/feature']])
+  expect(calls).toStrictEqual([['checkout', '--track', 'origin/feature']])
 })
