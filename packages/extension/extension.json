@@ -314,11 +314,13 @@
       "description": "Path to the Git executable. Defaults to git on your system path."
     },
     "git.autoFetch": {
-      "type": "boolean"
+      "type": "boolean",
+      "description": "Automatically fetch changes from the remote repository at regular intervals."
     },
     "git.autoFetchPeriod": {
       "type": "number",
-      "default": 100
+      "default": 100,
+      "description": "Interval between automatic fetches when git.autoFetch is enabled."
     },
     "git.defaultCloneLocation": {
       "type": "string",
