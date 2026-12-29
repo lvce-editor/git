@@ -73,6 +73,13 @@ test('describes Git settings', () => {
   expect(configuration['git.branchProtection'].description).toBeTruthy()
 })
 
+test('all Git settings have descriptions', () => {
+  const manifest = JSON.parse(readFileSync(new URL('../extension.json', import.meta.url), 'utf8'))
+  const missingDescriptions = Object.keys(manifest.configuration).filter((key) => key.startsWith('git.') && !manifest.configuration[key].description)
+
+  expect(missingDescriptions).toEqual([])
+})
+
 test('contributes the show git output command and git output channel', () => {
   const manifest = JSON.parse(readFileSync(new URL('../extension.json', import.meta.url), 'utf8'))
   expect(manifest.commands).toContainEqual({ id: 'git.showOutput', label: 'Git: Show Git Output' })
