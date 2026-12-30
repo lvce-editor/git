@@ -8,7 +8,10 @@ import { toFileUri } from '../ToFileUri/ToFileUri.ts'
 import * as WorkspaceUris from '../WorkspaceUris/WorkspaceUris.ts'
 
 const remove = async (path: string): Promise<void> => {
-  await Rpc.invoke('FileSystem.remove', toFileUri(path))
+  const uri = toFileUri(path)
+  await Rpc.invoke('FileSystem.remove', uri)
+  // Lets open editors mark the file as deleted. Don't request a content reload, there is nothing left to read.
+  await Rpc.invoke('Layout.handleWorkspaceRefresh', { changed: [uri] })
 }
 
 export const commandDiscard = async (file: string): Promise<void> => {
