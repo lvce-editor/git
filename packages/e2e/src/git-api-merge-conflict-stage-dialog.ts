@@ -23,7 +23,7 @@ const assertUnresolvedEntries = async (
 export const test: Test = async ({ Command, Extension, FileSystem, Git, Settings, Workspace }) => {
   // The branch protection dialog would otherwise intercept the final merge commit
   await Settings.update({ 'git.branchProtection': false })
-  await Extension.addWebExtension(import.meta.resolve('../fixtures/branch-protection-dialog'))
+  await using _extension = await Extension.addWebExtension(import.meta.resolve('../fixtures/branch-protection-dialog'))
   const tmpDir = await FileSystem.getTmpDir({ scheme: 'file' })
   const workspaceDir = `${tmpDir}/workspace`
 

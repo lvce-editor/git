@@ -18,7 +18,7 @@ export const test: Test = async ({ Command, FileSystem, Git, Settings, Workspace
   await Git.add('file.txt')
   await Git.commit(message)
 
-  const commits = (await Command.execute('ExtensionHost.executeCommand', 'git.getCommits')) as readonly GitCommit[]
+  const commits = await Command.execute<readonly GitCommit[]>('ExtensionHost.executeCommand', 'git.getCommits')
 
   if (commits.length !== 1 || commits[0].message !== message) {
     throw new Error(`expected unicode commit message, got ${JSON.stringify(commits)}`)

@@ -16,7 +16,7 @@ export const test: Test = async ({ Command, FileSystem, Git, Settings, Workspace
 
   await Command.execute('ExtensionHost.executeCommand', 'git.commitStaged', 'remove deleted file')
 
-  const commits = (await Command.execute('ExtensionHost.executeCommand', 'git.getCommits')) as readonly { readonly message: string }[]
+  const commits = await Command.execute<readonly { readonly message: string }[]>('ExtensionHost.executeCommand', 'git.getCommits')
   if (commits[0]?.message !== 'remove deleted file') {
     throw new Error(`expected deletion commit, got ${JSON.stringify(commits)}`)
   }

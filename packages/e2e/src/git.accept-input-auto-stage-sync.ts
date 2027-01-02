@@ -45,7 +45,7 @@ export const test: Test = async ({ Command, expect, FileSystem, Git, KeyBoard, L
   await FileSystem.shouldHaveFile(`${workspaceDir}/../remote.git/refs/heads/main`, localRef)
   await FileSystem.shouldHaveFile(`${workspaceDir}/new-file.txt`, 'modified content')
   await FileSystem.shouldHaveFile(`${workspaceDir}/untracked.txt`, 'untracked content')
-  const commits = (await Command.execute('ExtensionHost.executeCommand', 'git.getCommits')) as readonly { readonly message: string }[]
+  const commits = await Command.execute<readonly { readonly message: string }[]>('ExtensionHost.executeCommand', 'git.getCommits')
   if (commits.length !== 2 || commits[0]?.message !== message) {
     throw new Error(`Unexpected commits: ${JSON.stringify(commits)}`)
   }

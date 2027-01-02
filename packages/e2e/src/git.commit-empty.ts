@@ -58,12 +58,12 @@ export const test: Test = async ({ Command, expect, FileSystem, Git, Locator, Se
   await expect(notification).toBeHidden()
   await acceptance
   await waitFor(async () => {
-    const commits = (await Command.execute('ExtensionHost.executeCommand', 'git.getCommits')) as readonly { readonly message: string }[]
+    const commits = await Command.execute<readonly { readonly message: string }[]>('ExtensionHost.executeCommand', 'git.getCommits')
     if (commits.length < 2) {
       throw new Error(`Expected both empty and initial commits, got ${JSON.stringify(commits)}`)
     }
   })
-  const commits = (await Command.execute('ExtensionHost.executeCommand', 'git.getCommits')) as readonly { readonly message: string }[]
+  const commits = await Command.execute<readonly { readonly message: string }[]>('ExtensionHost.executeCommand', 'git.getCommits')
   if (commits.length !== 2 || commits[0].message !== 'My empty commit' || commits[1].message !== 'Initial commit') {
     throw new Error(`Unexpected commits: ${JSON.stringify(commits)}`)
   }

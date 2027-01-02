@@ -3,7 +3,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 export const name = 'git.branch-protection-disabled'
 
 export const test: Test = async ({ Command, Extension, FileSystem, Git, Settings, Workspace }) => {
-  await Extension.addWebExtension(import.meta.resolve('../fixtures/branch-protection-dialog'))
+  await using _extension = await Extension.addWebExtension(import.meta.resolve('../fixtures/branch-protection-dialog'))
   const tmpDir = await FileSystem.getTmpDir({ scheme: 'file' })
   await Workspace.setUri(tmpDir)
   await Command.execute('ExtensionHost.executeCommand', 'git.loadFixture', import.meta.resolve('../fixtures/git-api-push'))
@@ -20,7 +20,7 @@ export const test: Test = async ({ Command, Extension, FileSystem, Git, Settings
     throw new Error(`Unexpected branch protection dialog: ${JSON.stringify(options)}`)
   }
   await FileSystem.shouldHaveFile(`${workspaceDir}/.git/HEAD`, 'ref: refs/heads/main\n')
-  const commits1 = (await Command.execute('ExtensionHost.executeCommand', 'git.getCommits')) as readonly { readonly message: string }[]
+  const commits1 = await Command.execute<readonly { readonly message: string }[]>('ExtensionHost.executeCommand', 'git.getCommits')
   if (commits1[0]?.message !== 'Protected commit') {
     throw new Error(`Unexpected commits: ${JSON.stringify(commits1)}`)
   }

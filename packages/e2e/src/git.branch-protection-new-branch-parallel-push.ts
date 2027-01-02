@@ -16,7 +16,7 @@ export const test: Test = async ({
   Workspace,
 }) => {
   await Settings.update({ 'git.parallelCommitAndPush': true })
-  await Extension.addWebExtension(import.meta.resolve('../fixtures/branch-protection-dialog'))
+  await using _extension = await Extension.addWebExtension(import.meta.resolve('../fixtures/branch-protection-dialog'))
   const tmpDir = await FileSystem.getTmpDir({ scheme: 'file' })
   await Workspace.setUri(tmpDir)
   await Command.execute('ExtensionHost.executeCommand', 'git.loadFixture', import.meta.resolve('../fixtures/git-api-push'))
@@ -40,9 +40,11 @@ export const test: Test = async ({
   await QuickPick.selectCurrentIndex()
   await expect(input).toBeHidden()
   await committing
-  const invocations = (await Command.execute('ExtensionHost.executeCommand', 'git.getInvocations')) as readonly {
-    readonly command: readonly string[]
-  }[]
+  const invocations = await Command.execute<
+    readonly {
+      readonly command: readonly string[]
+    }[]
+  >('ExtensionHost.executeCommand', 'git.getInvocations')
   const pushInvocations = invocations.filter(({ command }) => command[1] === 'push')
   if (pushInvocations.length !== 2) {
     throw new Error(`expected the branch to be published and pushed again, got ${JSON.stringify(pushInvocations)}`)
@@ -58,7 +60,7 @@ export const test: Test = async ({
     throw new Error(`Unexpected branch protection dialog: ${JSON.stringify(options)}`)
   }
   await FileSystem.shouldHaveFile(`${workspaceDir}/.git/HEAD`, 'ref: refs/heads/feature/protected-commit\n')
-  const commits1 = (await Command.execute('ExtensionHost.executeCommand', 'git.getCommits')) as readonly { readonly message: string }[]
+  const commits1 = await Command.execute<readonly { readonly message: string }[]>('ExtensionHost.executeCommand', 'git.getCommits')
   if (commits1[0]?.message !== 'Protected commit') {
     throw new Error(`Unexpected commits: ${JSON.stringify(commits1)}`)
   }

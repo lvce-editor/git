@@ -22,7 +22,7 @@ export const test: Test = async ({ Command, FileSystem, Git, Settings, Workspace
   await Git.stage(fileName)
   await Git.commit('update')
 
-  const commits = (await Command.execute('ExtensionHost.executeCommand', 'git.getCommits')) as readonly GitCommit[]
+  const commits = await Command.execute<readonly GitCommit[]>('ExtensionHost.executeCommand', 'git.getCommits')
   if (commits[0]?.message !== 'update') {
     throw new Error(`expected update commit, got ${JSON.stringify(commits)}`)
   }

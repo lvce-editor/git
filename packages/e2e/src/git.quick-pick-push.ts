@@ -14,7 +14,10 @@ export const test: Test = async ({ Command, expect, FileSystem, Locator, Workspa
   const workspacePath = await Command.execute('Workspace.getPath')
 
   await Command.execute('ExtensionHost.executeCommand', 'git.push')
-  const invocations = await Command.execute('ExtensionHost.executeCommand', 'git.getInvocations')
+  const invocations = await Command.execute<readonly { readonly command: readonly string[]; readonly cwd: string }[]>(
+    'ExtensionHost.executeCommand',
+    'git.getInvocations',
+  )
   const pushInvocations = invocations.filter(({ command }) => command[1] === 'push')
   if (pushInvocations.length !== 1 || pushInvocations[0].cwd !== workspacePath) {
     throw new Error(`expected one push in ${workspacePath}, got ${JSON.stringify(pushInvocations)}`)

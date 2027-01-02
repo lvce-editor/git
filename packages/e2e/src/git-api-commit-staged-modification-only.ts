@@ -20,7 +20,7 @@ export const test: Test = async ({ Command, FileSystem, Git, Settings, Workspace
 
   await Command.execute('ExtensionHost.executeCommand', 'git.commitStaged', 'commit tracked modification')
 
-  const commits = (await Command.execute('ExtensionHost.executeCommand', 'git.getCommits')) as readonly GitCommit[]
+  const commits = await Command.execute<readonly GitCommit[]>('ExtensionHost.executeCommand', 'git.getCommits')
   if (commits[0]?.message !== 'commit tracked modification') {
     throw new Error(`expected staged modification commit, got ${JSON.stringify(commits)}`)
   }

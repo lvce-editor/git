@@ -24,7 +24,7 @@ export const test: Test = async ({ Command, FileSystem, Git, Settings, Workspace
   await Git.add(fileName)
   await Git.commit('third')
 
-  const commits = (await Command.execute('ExtensionHost.executeCommand', 'git.getCommits')) as readonly GitCommit[]
+  const commits = await Command.execute<readonly GitCommit[]>('ExtensionHost.executeCommand', 'git.getCommits')
 
   const messages = commits.map((commit) => commit.message)
   if (JSON.stringify(messages) !== JSON.stringify(['third', 'second', 'first'])) {

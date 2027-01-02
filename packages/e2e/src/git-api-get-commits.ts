@@ -18,7 +18,7 @@ export const test: Test = async ({ Command, FileSystem, Git, Workspace }) => {
     readonly message: string
   }
 
-  const commits = (await Command.execute('ExtensionHost.executeCommand', 'git.getCommits')) as readonly GitCommit[]
+  const commits = await Command.execute<readonly GitCommit[]>('ExtensionHost.executeCommand', 'git.getCommits')
 
   // assert
   if (commits.length !== 1 || commits[0].message !== 'Initial commit' || !commits[0].hash) {

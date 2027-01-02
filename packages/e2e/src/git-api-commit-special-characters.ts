@@ -23,7 +23,7 @@ export const test: Test = async ({ Command, FileSystem, Git, Settings, Workspace
   await Git.commit(message)
 
   // assert
-  const commits = (await Command.execute('ExtensionHost.executeCommand', 'git.getCommits')) as readonly GitCommit[]
+  const commits = await Command.execute<readonly GitCommit[]>('ExtensionHost.executeCommand', 'git.getCommits')
   if (commits.length !== 1 || commits[0].message !== message || !commits[0].hash) {
     throw new Error(`expected commit ${JSON.stringify(message)}, got ${JSON.stringify(commits)}`)
   }
