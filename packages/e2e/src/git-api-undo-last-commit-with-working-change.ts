@@ -24,7 +24,7 @@ export const test: Test = async ({ Command, FileSystem, Git, Settings, Workspace
 
   await Git.undoLastCommit()
 
-  const commits = (await Command.execute('ExtensionHost.executeCommand', 'git.getCommits')) as readonly GitCommit[]
+  const commits = await Command.execute<readonly GitCommit[]>('ExtensionHost.executeCommand', 'git.getCommits')
   if (commits.length !== 1 || commits[0].message !== 'first') {
     throw new Error(`expected first commit after undo, got ${JSON.stringify(commits)}`)
   }

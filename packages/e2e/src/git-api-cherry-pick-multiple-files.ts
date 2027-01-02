@@ -32,7 +32,7 @@ export const test: Test = async ({ Command, FileSystem, Git, Settings, Workspace
 
   await FileSystem.shouldHaveFile(`${tmpDir}/first.txt`, 'first')
   await FileSystem.shouldHaveFile(`${tmpDir}/second.txt`, 'second')
-  const commits = (await Command.execute('ExtensionHost.executeCommand', 'git.getCommits')) as readonly GitCommit[]
+  const commits = await Command.execute<readonly GitCommit[]>('ExtensionHost.executeCommand', 'git.getCommits')
   if (commits[0]?.message !== 'add two files') {
     throw new Error(`expected cherry-picked commit, got ${JSON.stringify(commits)}`)
   }

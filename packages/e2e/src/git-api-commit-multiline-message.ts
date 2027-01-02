@@ -19,7 +19,7 @@ export const test: Test = async ({ Command, FileSystem, Git, Settings, Workspace
 
   await Git.commit(message)
 
-  const commits = (await Command.execute('ExtensionHost.executeCommand', 'git.getCommits')) as readonly GitCommit[]
+  const commits = await Command.execute<readonly GitCommit[]>('ExtensionHost.executeCommand', 'git.getCommits')
   if (commits[0]?.message !== 'subject line') {
     throw new Error(`expected subject line, got ${commits[0]?.message}`)
   }

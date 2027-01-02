@@ -17,7 +17,7 @@ export const test: Test = async ({ Command, FileSystem, Git, Settings, Workspace
 
   await Command.execute('ExtensionHost.executeCommand', 'git.commitStaged', 'rename file')
 
-  const commits = (await Command.execute('ExtensionHost.executeCommand', 'git.getCommits')) as readonly GitCommit[]
+  const commits = await Command.execute<readonly GitCommit[]>('ExtensionHost.executeCommand', 'git.getCommits')
   if (commits[0]?.message !== 'rename file') {
     throw new Error(`expected rename commit, got ${JSON.stringify(commits)}`)
   }

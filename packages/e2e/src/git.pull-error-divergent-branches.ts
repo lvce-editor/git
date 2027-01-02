@@ -8,7 +8,7 @@ export const name = 'git.pull-error-divergent-branches'
 export const test: Test = async ({ Command, expect, Extension, FileSystem, Locator, QuickPick, Workspace }) => {
   // arrange
   const tmpDir = await FileSystem.getTmpDir()
-  await Extension.addWebExtension('../fixtures/mock-git-exec')
+  await using _extension = await Extension.addWebExtension('../fixtures/mock-git-exec')
   await Workspace.setUri(tmpDir)
   await Command.execute('mock-exec.setup', 'pull-error-divergent-branches')
 

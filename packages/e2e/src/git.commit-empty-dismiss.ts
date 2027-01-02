@@ -58,7 +58,7 @@ export const test: Test = async ({ Command, expect, FileSystem, Git, Locator, Se
   await acceptance
   await expect(input).toHaveValue('Keep this message')
   await FileSystem.shouldHaveFile(`${tmpDir}/.git/refs/heads/main`, head)
-  const commits = (await Command.execute('ExtensionHost.executeCommand', 'git.getCommits')) as readonly { readonly message: string }[]
+  const commits = await Command.execute<readonly { readonly message: string }[]>('ExtensionHost.executeCommand', 'git.getCommits')
   if (commits.length !== 1 || commits[0].message !== 'Initial commit') {
     throw new Error(`Unexpected commits: ${JSON.stringify(commits)}`)
   }

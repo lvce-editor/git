@@ -8,12 +8,12 @@ export const test: Test = async ({ Command, FileSystem, Settings, Workspace }) =
   await Workspace.setUri(tmpDir)
   await Command.execute('ExtensionHost.executeCommand', 'git.loadFixture', import.meta.resolve('../fixtures/git-pr-defaults'))
   await Workspace.setUri(`${tmpDir}/workspace`)
-  const result = (await Command.execute('ExtensionHost.executeCommand', 'git.getPullRequestDefaults')) as {
+  const result = await Command.execute<{
     readonly baseBranch: string
     readonly headBranch: string
     readonly remoteUrl: string
     readonly title: string
-  }
+  }>('ExtensionHost.executeCommand', 'git.getPullRequestDefaults')
   if (
     result.baseBranch !== 'main' ||
     result.headBranch !== 'feature/pr' ||
